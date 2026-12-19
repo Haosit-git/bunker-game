@@ -297,4 +297,762 @@
 
             <!-- ALL PLAYERS -->
             <section id="panel-all-players" class="hidden space-y-4">
-                <div id="all-players-grid
+                <div id="all-players-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: RULES -->
+    <div id="modal-rules" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-2xl terminal-card rounded-2xl border border-amber-500/30 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-in">
+            <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="ph-bold ph-book-open text-amber-400"></i> Правила и условия победы
+                </h3>
+                <button id="btn-close-rules" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-sm text-slate-300 leading-relaxed">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <h4 class="font-bold text-amber-400 mb-1">1. Раунд 1 — Профессии по очереди</h4>
+                    <p>Первой картой у каждого игрока обязательно открывается <strong>Профессия</strong>. В каждом круге открывается 1 карта; если у игрока есть <strong>специальная способность</strong>, в круге разрешается открыть до 2 карт.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <h4 class="font-bold text-emerald-400 mb-1">2. Расы, пол и совместимость</h4>
+                    <p>Шанс быть не человеком небольшой (~12%), но каждая раса имеет пол в скобках (например, <em>Рептилоид (Мужчина)</em>). В бункере допускается межвидовая совместимость и потомство с людьми, если это не создаёт критической угрозы.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <h4 class="font-bold text-sky-400 mb-1">3. Врач и полномочия ведущего</h4>
+                    <p>Врач может обменяться картой <strong>Здоровье</strong> с другим игроком. Ведущий (хост) может проводить обмен здоровьем между любыми двумя игроками и принудительно заменять любую карту игрока (кнопка ↻).</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <h4 class="font-bold text-fuchsia-300 mb-1">4. Как победить</h4>
+                    <p>Побеждают те, кто остался в бункере после всех кругов голосования и суммарно закрывает базовые потребности выживания: <strong>медицина/здоровье</strong>, <strong>инженерия/ресурсы</strong>, <strong>еда/производство</strong> и <strong>совместимость для продолжения рода</strong> (без критических фатальных фобий у всех сразу).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CUSTOM DB -->
+    <div id="modal-db" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-2xl terminal-card rounded-2xl border border-emerald-500/30 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-in">
+            <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800">
+                <div>
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="ph-bold ph-database text-emerald-400"></i> База карт комнаты
+                    </h3>
+                    <p class="text-xs text-slate-400">Добавляйте свои карты — они появятся при следующей раздаче.</p>
+                </div>
+                <button id="btn-close-db" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-mono-tech text-slate-400 mb-1">Категория</label>
+                        <select id="db-category-select" class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white"></select>
+                    </div>
+                    <div class="sm:col-span-2 flex gap-2 items-end">
+                        <input id="db-new-value" type="text" maxlength="90" placeholder="Например: Инженер-киборг"
+                            class="flex-1 px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500">
+                        <button id="btn-add-custom-item" class="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+                            Добавить
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-xs font-mono-tech uppercase text-slate-400">Свои карты комнаты</h4>
+                        <span id="db-custom-count" class="text-xs font-mono-tech text-emerald-400">0</span>
+                    </div>
+                    <div id="db-custom-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 10 категорий: Телосложение и Вес объединены в одну карточку 'body'
+        const CATEGORIES = [
+            { id: 'profession', label: 'Профессия', icon: 'ph-briefcase' },
+            { id: 'ability', label: 'Способность', icon: 'ph-lightning' },
+            { id: 'race', label: 'Раса и пол', icon: 'ph-alien' },
+            { id: 'age', label: 'Возраст', icon: 'ph-calendar' },
+            { id: 'body', label: 'Телосложение и вес', icon: 'ph-barbell' },
+            { id: 'health', label: 'Здоровье', icon: 'ph-heartbeat' },
+            { id: 'hobby', label: 'Хобби', icon: 'ph-palette' },
+            { id: 'luggage', label: 'Багаж', icon: 'ph-backpack' },
+            { id: 'phobia', label: 'Фобия', icon: 'ph-ghost' },
+            { id: 'extra', label: 'Дополнительно', icon: 'ph-info' }
+        ];
+
+        const GENDERS = ['Мужчина', 'Женщина'];
+        const HUMAN_RACES = ['Человек'];
+        const NON_HUMAN_RACES = [
+            'Рептилоид', 'Эльф', 'Орк', 'Киборг', 'Дракон-полукровка',
+            'Гном', 'Зверочеловек', 'Мутант-адаптант'
+        ];
+
+        const PROFESSION_ABILITIES = {
+            'Врач': ['Спецспособность: Обмен здоровьем с любым игроком', 'Спецспособность: Снять лёгкий недуг у союзника'],
+            'Военный медик': ['Спецспособность: Экстренный обмен здоровьем', 'Спецспособность: Защита от инфекции'],
+            'Инженер': ['Спецспособность: Укрепить отсек бункера', 'Спецспособность: Починить фильтр воздуха'],
+            'Программист': ['Спецспособность: Взломать склад пайков', 'Спецспособность: Перезапуск систем'],
+            'Фермер': ['Спецспособность: Удвоить урожай теплицы', 'Спецспособность: Вырастить лекарственные травы'],
+            'Химик': ['Спецспособность: Синтез антидота', 'Спецспособность: Очистка воды'],
+            'Повар': ['Спецспособность: Питательный рацион из остатков', 'Спецспособность: Снизить стресс команды'],
+            'Охотник': ['Спецспособность: Добыча вне бункера', 'Спецспособность: Разведка периметра'],
+            'Психолог': ['Спецспособность: Погасить конфликт при голосовании', 'Спецспособность: Снять фобию у игрока']
+        };
+
+        const DEFAULT_DB = {
+            profession: [
+                'Врач', 'Военный медик', 'Инженер', 'Программист', 'Фермер', 'Химик',
+                'Повар', 'Охотник', 'Психолог', 'Электрик', 'Сантехник', 'Биолог',
+                'Строитель', 'Пилот дрона', 'Учитель', 'Механик', 'Сварщик', 'Агроном'
+            ],
+            ability: [
+                'Обычный навык: Быстрая реакция',
+                'Обычный навык: Хорошая память',
+                'Обычный навык: Умеет разводить огонь',
+                'Спецспособность: Двойное раскрытие в круге',
+                'Спецспособность: Иммунитет к первому голосу'
+            ],
+            body: [
+                { label: 'Худощавый', min: 48, max: 66 },
+                { label: 'Спортивный', min: 58, max: 84 },
+                { label: 'Средний', min: 56, max: 82 },
+                { label: 'Крепкий', min: 72, max: 98 },
+                { label: 'Плотное', min: 85, max: 118 },
+                { label: 'Атлетичный', min: 66, max: 92 },
+                { label: 'Хрупкий', min: 38, max: 55 }
+            ],
+            health: [
+                'Полностью здоров', 'Аллергия на пыль', 'Близорукость', 'Астма (лёгкая)',
+                'Хроническая усталость', 'Устойчивость к радиации', 'Шрам после операции',
+                'Лёгкий тремор рук', 'Крепкий иммунитет', 'Мигрени'
+            ],
+            hobby: [
+                'Садоводство', 'Ремонт электроники', 'Игра на гитаре', 'Шахматы',
+                'Кулинария', 'Туризм', 'Столярное дело', 'Фотография', 'Чтение'
+            ],
+            luggage: [
+                'Аптечка', 'Ящик тушёнки', 'Набор инструментов', 'Семена овощей',
+                'Фильтр для воды', 'Фонарик на динамо', 'Спальный мішок', 'Книга по выживанию'
+            ],
+            phobia: [
+                'Боязнь темноты', 'Клаустрофобия', 'Арахнофобия', 'Боязнь высоты',
+                'Боязнь громких звуков', 'Боязнь крови', 'Без фобий'
+            ],
+            extra: [
+                'Знает код от резервного склада', 'Совместим с большинством рас',
+                'Умеет шить одежду', 'Хорошо ориентируется под землёй',
+                'Имеет запас батареек', 'Спокойно переносит изоляцию'
+            ],
+            catastrophe: [
+                { title: 'Ядерная зима', desc: 'Поверхность покрыта пеплом и радиацией. Выживут только сбалансированные команды.' },
+                { title: 'Пандемия мутаций', desc: 'Вирус меняет организмы. Нужны медики, биологи и адаптивные кадры.' },
+                { title: 'Падение астероида', desc: 'Пылевое облако закрыло солнце на годы. Критичны инженеры и агрономы.' },
+                { title: 'Восстание машин', desc: 'Автономные дроны контролируют руины. Важны техники и скрытность.' }
+            ]
+        };
+
+        const BUNKER_FEATURES = ['Гидропоника', 'Медблок', 'Мастерская с 3D-печатью', 'Артезианская скважина', 'Склад консервов'];
+        const BUNKER_AREAS = ['140 м²', '220 м²', '310 м²', '180 м²'];
+        const BUNKER_DURATIONS = ['1 год', '2 года', '3 года', '5 лет'];
+
+        const appId = 'bunker-game-b4df0';
+        const firebaseConfig = {
+            apiKey: "AIzaSyChLqu6WKNE71jzEthPjz-kmthXvHNc3DY",
+            authDomain: "bunker-game-b4df0.firebaseapp.com",
+            projectId: "bunker-game-b4df0",
+            storageBucket: "bunker-game-b4df0.firebasestorage.app",
+            messagingSenderId: "799632036324",
+            appId: "1:799632036324:web:9d9d523be0d8b6da6677f1"
+        };
+
+        let db = null, auth = null, currentUser = null, currentRoomCode = null, currentRoomData = null, unsubscribeRoom = null;
+
+        const views = {
+            home: document.getElementById('view-home'),
+            lobby: document.getElementById('view-lobby'),
+            game: document.getElementById('view-game')
+        };
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const colors = {
+                info: 'bg-slate-900/95 border-amber-500/40 text-amber-300',
+                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-300',
+                error: 'bg-rose-950/95 border-rose-500/50 text-rose-300'
+            };
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-medium flex items-center gap-2 animate-fade-in ${colors[type] || colors.info}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+        }
+
+        function copyText(text) {
+            navigator.clipboard?.writeText(text).catch(() => {});
+            showToast(`Скопировано: ${text}`, 'success');
+        }
+
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            return Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+        }
+
+        function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+        function isSpecialAbility(text = '') {
+            return text.toLowerCase().includes('спецспособность');
+        }
+
+        function rollRaceAndGender(customDb = {}) {
+            const gender = pickRandom(GENDERS);
+            const customRaces = customDb.race || [];
+            const nonHumanPool = [...NON_HUMAN_RACES, ...customRaces];
+            if (Math.random() < 0.12 && nonHumanPool.length > 0) {
+                return { value: `${pickRandom(nonHumanPool)} (${gender})`, gender, isNonHuman: true };
+            }
+            return { value: `${pickRandom(HUMAN_RACES)} (${gender})`, gender, isNonHuman: false };
+        }
+
+        function rollBody(gender, isNonHuman, customDb = {}) {
+            const customBody = customDb.body || [];
+            if (customBody.length && Math.random() < 0.25) {
+                return pickRandom(customBody);
+            }
+            const physObj = pickRandom(DEFAULT_DB.body);
+            const genderOffset = gender === 'Женщина' ? -8 : 4;
+            const raceOffset = isNonHuman ? 6 : 0;
+            const rawWeight = Math.floor(Math.random() * (physObj.max - physObj.min + 1)) + physObj.min + genderOffset + raceOffset;
+            const weight = Math.max(30, rawWeight);
+            return `${physObj.label} (${weight} кг)`;
+        }
+
+        function buildCardsForPlayer(customDb = {}) {
+            const profession = pickRandom([...DEFAULT_DB.profession, ...(customDb.profession || [])]);
+            const profAbilities = PROFESSION_ABILITIES[profession];
+            const ability = profAbilities && Math.random() < 0.75
+                ? pickRandom(profAbilities)
+                : pickRandom([...DEFAULT_DB.ability, ...(customDb.ability || [])]);
+
+            const raceInfo = rollRaceAndGender(customDb);
+            const body = rollBody(raceInfo.gender, raceInfo.isNonHuman, customDb);
+            const age = Math.floor(Math.random() * (75 - 18 + 1)) + 18;
+
+            const raw = {
+                profession,
+                ability,
+                race: raceInfo.value,
+                age: `${age} лет`,
+                body,
+                health: pickRandom([...DEFAULT_DB.health, ...(customDb.health || [])]),
+                hobby: pickRandom([...DEFAULT_DB.hobby, ...(customDb.hobby || [])]),
+                luggage: pickRandom([...DEFAULT_DB.luggage, ...(customDb.luggage || [])]),
+                phobia: pickRandom([...DEFAULT_DB.phobia, ...(customDb.phobia || [])]),
+                extra: pickRandom([...DEFAULT_DB.extra, ...(customDb.extra || [])])
+            };
+
+            const cards = {};
+            CATEGORIES.forEach(c => { cards[c.id] = { value: raw[c.id], revealed: false }; });
+            return cards;
+        }
+
+        async function initFirebase() {
+            const statusEl = document.getElementById('connection-status');
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Терминал подключён`;
+            } catch (err) {
+                console.error(err);
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Ошибка подключения`;
+                showToast('Ошибка подключения к серверу', 'error');
+            }
+        }
+
+        function getRoomDocRef(code) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'bunker_rooms', code);
+        }
+
+        async function createRoom() {
+            const nickname = document.getElementById('input-nickname').value.trim();
+            if (!nickname) return showToast('Введите позывной!', 'error');
+            if (!currentUser || !db) return showToast('Нет подключения к базе', 'error');
+            const code = generateRoomCode();
+            const roomData = {
+                code,
+                hostId: currentUser.uid,
+                status: 'lobby',
+                round: 1,
+                turnOrder: [currentUser.uid],
+                turnIndex: 0,
+                roundReveals: { [currentUser.uid]: 0 },
+                catastrophe: null,
+                bunker: null,
+                votingActive: false,
+                votes: {},
+                customDb: {},
+                players: {
+                    [currentUser.uid]: { id: currentUser.uid, name: nickname, isHost: true, eliminated: false, cards: {} }
+                }
+            };
+            await setDoc(getRoomDocRef(code), roomData);
+            subscribeToRoom(code);
+        }
+
+        async function joinRoom() {
+            const nickname = document.getElementById('input-nickname').value.trim();
+            const code = document.getElementById('input-room-code').value.trim().toUpperCase();
+            if (!nickname) return showToast('Введите позывной!', 'error');
+            if (code.length < 4) return showToast('Введите код комнаты', 'error');
+            const ref = getRoomDocRef(code);
+            const snap = await getDoc(ref);
+            if (!snap.exists()) return showToast('Комната не найдена', 'error');
+            const data = snap.data();
+            const existing = data.players[currentUser.uid];
+            const playerPayload = existing
+                ? { ...existing, name: nickname }
+                : {
+                    id: currentUser.uid,
+                    name: nickname,
+                    isHost: false,
+                    eliminated: false,
+                    cards: data.status === 'playing' ? buildCardsForPlayer(data.customDb || {}) : {}
+                };
+            await updateDoc(ref, { [`players.${currentUser.uid}`]: playerPayload });
+            subscribeToRoom(code);
+        }
+
+        function leaveRoom() {
+            if (unsubscribeRoom) unsubscribeRoom();
+            currentRoomCode = null;
+            currentRoomData = null;
+            switchView('home');
+            document.getElementById('header-room-controls').classList.add('hidden');
+        }
+
+        function subscribeToRoom(code) {
+            if (unsubscribeRoom) unsubscribeRoom();
+            currentRoomCode = code;
+            document.getElementById('header-room-code').textContent = code;
+            document.getElementById('lobby-room-code').textContent = code;
+            document.getElementById('header-room-controls').classList.remove('hidden');
+
+            unsubscribeRoom = onSnapshot(getRoomDocRef(code), (snap) => {
+                if (!snap.exists()) return leaveRoom();
+                currentRoomData = snap.data();
+                renderRoom();
+            });
+        }
+
+        async function startOrRestartGame() {
+            if (!currentRoomData || currentRoomData.hostId !== currentUser?.uid) return;
+            const customDb = currentRoomData.customDb || {};
+            const playerIds = Object.keys(currentRoomData.players);
+            const updatedPlayers = {};
+            const roundReveals = {};
+            playerIds.forEach(id => {
+                updatedPlayers[id] = {
+                    ...currentRoomData.players[id],
+                    eliminated: false,
+                    cards: buildCardsForPlayer(customDb)
+                };
+                roundReveals[id] = 0;
+            });
+            const slots = Math.max(1, Math.floor(playerIds.length / 2));
+            const catPool = [...DEFAULT_DB.catastrophe, ...(customDb.catastrophe || []).map(t => ({ title: t, desc: 'Пользовательская катастрофа комнаты.' }))];
+            await updateDoc(getRoomDocRef(currentRoomCode), {
+                status: 'playing',
+                round: 1,
+                turnOrder: playerIds,
+                turnIndex: 0,
+                roundReveals,
+                catastrophe: pickRandom(catPool),
+                bunker: {
+                    area: pickRandom(BUNKER_AREAS),
+                    duration: pickRandom(BUNKER_DURATIONS),
+                    feature: pickRandom(BUNKER_FEATURES),
+                    slots
+                },
+                votingActive: false,
+                votes: {},
+                players: updatedPlayers
+            });
+            showToast('Раздача завершена! Раунд 1: откройте Профессию.', 'success');
+        }
+
+        function getPlayerRoundLimit(player) {
+            const abilityText = player?.cards?.ability?.value || '';
+            return isSpecialAbility(abilityText) ? 2 : 1;
+        }
+
+        async function revealCard(catId) {
+            if (!currentRoomData || !currentUser) return;
+            const me = currentRoomData.players[currentUser.uid];
+            if (!me || me.eliminated) return;
+            const round = currentRoomData.round || 1;
+            const usedInRound = (currentRoomData.roundReveals || {})[currentUser.uid] || 0;
+            const limit = getPlayerRoundLimit(me);
+
+            if (round === 1 && !me.cards.profession?.revealed && catId !== 'profession') {
+                return showToast('В 1-м раунде первой обязательно открывается Профессия!', 'error');
+            }
+            if (usedInRound >= limit) {
+                return showToast(`Лимит открытий в этом круге (${limit}) исчерпан!`, 'error');
+            }
+
+            await updateDoc(getRoomDocRef(currentRoomCode), {
+                [`players.${currentUser.uid}.cards.${catId}.revealed`]: true,
+                [`roundReveals.${currentUser.uid}`]: usedInRound + 1
+            });
+            showToast('Карта открыта всем!', 'success');
+        }
+
+        async function nextTurn() {
+            if (!currentRoomData || currentRoomData.hostId !== currentUser?.uid) return;
+            const order = (currentRoomData.turnOrder || []).filter(id => !currentRoomData.players[id]?.eliminated);
+            if (!order.length) return;
+            let nextIdx = (currentRoomData.turnIndex || 0) + 1;
+            let round = currentRoomData.round || 1;
+            let roundReveals = { ...(currentRoomData.roundReveals || {}) };
+
+            if (nextIdx >= order.length) {
+                nextIdx = 0;
+                round += 1;
+                roundReveals = {};
+                order.forEach(id => { roundReveals[id] = 0; });
+                showToast(`Начался раунд ${round}!`, 'info');
+            }
+            await updateDoc(getRoomDocRef(currentRoomCode), { turnIndex: nextIdx, round, roundReveals });
+        }
+
+        async function swapHealth() {
+            const idA = document.getElementById('swap-player-a').value;
+            const idB = document.getElementById('swap-player-b').value;
+            if (!idA || !idB || idA === idB) return showToast('Выберите двух разных игроков', 'error');
+            const isHost = currentRoomData.hostId === currentUser.uid;
+            const isDoctor = (currentRoomData.players[currentUser.uid]?.cards?.profession?.value || '').toLowerCase().includes('врач');
+            if (!isHost && !isDoctor) return showToast('Обменивать здоровье может только врач или ведущий', 'error');
+            if (!isHost && idA !== currentUser.uid && idB !== currentUser.uid) {
+                return showToast('Врач может обменять только своё здоровье с другим игроком', 'error');
+            }
+            const healthA = currentRoomData.players[idA]?.cards?.health;
+            const healthB = currentRoomData.players[idB]?.cards?.health;
+            if (!healthA || !healthB) return;
+
+            await updateDoc(getRoomDocRef(currentRoomCode), {
+                [`players.${idA}.cards.health`]: { ...healthB, revealed: true },
+                [`players.${idB}.cards.health`]: { ...healthA, revealed: true }
+            });
+            showToast('Карты здоровья обменены!', 'success');
+        }
+
+        async function hostRerollCard(targetId, catId) {
+            if (!currentRoomData || currentRoomData.hostId !== currentUser?.uid) return;
+            const customDb = currentRoomData.customDb || {};
+            const fresh = buildCardsForPlayer(customDb)[catId];
+            await updateDoc(getRoomDocRef(currentRoomCode), {
+                [`players.${targetId}.cards.${catId}`]: { ...fresh, revealed: true }
+            });
+            showToast('Ведущий заменил карту игрока', 'info');
+        }
+
+        async function toggleVoting() {
+            if (currentRoomData.hostId !== currentUser?.uid) return;
+            await updateDoc(getRoomDocRef(currentRoomCode), { votingActive: !currentRoomData.votingActive, votes: {} });
+        }
+
+        async function castVote(targetId) {
+            if (!currentRoomData.votingActive || currentRoomData.players[currentUser.uid]?.eliminated) return;
+            await updateDoc(getRoomDocRef(currentRoomCode), { [`votes.${currentUser.uid}`]: targetId });
+            showToast('Голос учтён!', 'info');
+        }
+
+        async function endVotingAndEliminate() {
+            if (currentRoomData.hostId !== currentUser?.uid) return;
+            const tally = {};
+            Object.values(currentRoomData.votes || {}).forEach(tid => { tally[tid] = (tally[tid] || 0) + 1; });
+            let maxV = 0, elimId = null;
+            Object.entries(tally).forEach(([id, c]) => { if (c > maxV) { maxV = c; elimId = id; } });
+            const updates = { votingActive: false, votes: {} };
+            if (elimId) updates[`players.${elimId}.eliminated`] = true;
+            await updateDoc(getRoomDocRef(currentRoomCode), updates);
+            showToast(elimId ? `Изгнан: ${currentRoomData.players[elimId].name}` : 'Голосование завершено без изгнания', 'info');
+        }
+
+        function populateDbCategories() {
+            const select = document.getElementById('db-category-select');
+            select.innerHTML = '';
+            CATEGORIES.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = c.label;
+                select.appendChild(opt);
+            });
+            const catOpt = document.createElement('option');
+            catOpt.value = 'catastrophe';
+            catOpt.textContent = 'Катастрофа';
+            select.appendChild(catOpt);
+        }
+
+        function renderCustomDbList() {
+            const listEl = document.getElementById('db-custom-list');
+            const customDb = currentRoomData?.customDb || {};
+            const items = [];
+            Object.entries(customDb).forEach(([catId, arr]) => {
+                const catLabel = catId === 'catastrophe' ? 'Катастрофа' : (CATEGORIES.find(c => c.id === catId)?.label || catId);
+                (arr || []).forEach((val, idx) => items.push({ catId, catLabel, val, idx }));
+            });
+            document.getElementById('db-custom-count').textContent = items.length;
+            if (!items.length) {
+                listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-500 font-mono-tech">Пока нет своих карт.</div>`;
+                return;
+            }
+            listEl.innerHTML = items.map(item => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 text-sm">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-[10px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">${item.catLabel}</span>
+                        <span class="text-slate-200 truncate">${item.val}</span>
+                    </div>
+                    <button data-cat="${item.catId}" data-idx="${item.idx}" class="btn-del-custom p-1.5 rounded hover:bg-rose-500/20 text-slate-500 hover:text-rose-400 transition">
+                        <i class="ph-bold ph-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+            listEl.querySelectorAll('.btn-del-custom').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const catId = btn.dataset.cat;
+                    const idx = Number(btn.dataset.idx);
+                    const arr = [...(currentRoomData.customDb?.[catId] || [])];
+                    arr.splice(idx, 1);
+                    await updateDoc(getRoomDocRef(currentRoomCode), { [`customDb.${catId}`]: arr });
+                    showToast('Карта удалена', 'info');
+                });
+            });
+        }
+
+        async function addCustomItem() {
+            const catId = document.getElementById('db-category-select').value;
+            const input = document.getElementById('db-new-value');
+            const val = input.value.trim();
+            if (!val) return;
+            const existing = currentRoomData?.customDb?.[catId] || [];
+            await updateDoc(getRoomDocRef(currentRoomCode), { [`customDb.${catId}`]: [...existing, val] });
+            input.value = '';
+            showToast('Добавлено в базу комнаты!', 'success');
+        }
+
+        function switchView(name) {
+            Object.entries(views).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
+        }
+
+        function renderRoom() {
+            if (!currentRoomData || !currentUser) return;
+            const isHost = currentRoomData.hostId === currentUser.uid;
+            const playersArr = Object.values(currentRoomData.players || {});
+            renderCustomDbList();
+
+            if (currentRoomData.status === 'lobby') {
+                switchView('lobby');
+                document.getElementById('lobby-host-panel').classList.toggle('hidden', !isHost);
+                document.getElementById('lobby-waiting-panel').classList.toggle('hidden', isHost);
+                document.getElementById('lobby-player-count').textContent = playersArr.length;
+                document.getElementById('lobby-players-list').innerHTML = playersArr.map(p => `
+                    <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-900/80 border ${p.id === currentUser.uid ? 'border-amber-500/40' : 'border-slate-800'}">
+                        <div>
+                            <p class="font-bold text-white">${p.name} ${p.id === currentUser.uid ? '<span class="text-xs text-amber-400">(Вы)</span>' : ''}</p>
+                            <p class="text-[11px] font-mono-tech text-slate-400">${p.isHost ? 'Ведущий' : 'Участник'}</p>
+                        </div>
+                    </div>
+                `).join('');
+                return;
+            }
+
+            switchView('game');
+            document.getElementById('game-host-controls').classList.toggle('hidden', !isHost);
+            document.getElementById('tab-players-count').textContent = playersArr.length;
+
+            const round = currentRoomData.round || 1;
+            const order = (currentRoomData.turnOrder || []).filter(id => !currentRoomData.players[id]?.eliminated);
+            const activeTurnId = order[(currentRoomData.turnIndex || 0) % Math.max(1, order.length)];
+            const activeTurnName = currentRoomData.players[activeTurnId]?.name || '-';
+
+            document.getElementById('round-badge').textContent = round === 1 ? 'Раунд 1: Профессии' : `Раунд ${round}`;
+            document.getElementById('turn-badge').textContent = `Ход: ${activeTurnName}`;
+
+            const cat = currentRoomData.catastrophe || {};
+            const bunker = currentRoomData.bunker || {};
+            document.getElementById('game-catastrophe-title').textContent = cat.title || 'Катастрофа';
+            document.getElementById('game-catastrophe-desc').textContent = cat.desc || '';
+            document.getElementById('bunker-area').textContent = `Площадь: ${bunker.area || '-'}`;
+            document.getElementById('bunker-duration').textContent = `Срок: ${bunker.duration || '-'}`;
+            document.getElementById('bunker-feature').textContent = `Особенность: ${bunker.feature || '-'}`;
+            document.getElementById('bunker-slots').textContent = `Мест: ${bunker.slots || '-'}`;
+
+            const me = currentRoomData.players[currentUser.uid];
+            const isDoctor = (me?.cards?.profession?.value || '').toLowerCase().includes('врач');
+            const docPanel = document.getElementById('doctor-action-panel');
+            docPanel.classList.toggle('hidden', !(isHost || isDoctor));
+
+            const selectA = document.getElementById('swap-player-a');
+            const selectB = document.getElementById('swap-player-b');
+            const opts = playersArr.filter(p => !p.eliminated).map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            selectA.innerHTML = opts;
+            selectB.innerHTML = opts;
+            if (isDoctor && !isHost) selectA.value = currentUser.uid;
+
+            const votingActive = !!currentRoomData.votingActive;
+            document.getElementById('voting-banner').classList.toggle('hidden', !votingActive);
+            document.getElementById('btn-end-voting').classList.toggle('hidden', !(votingActive && isHost));
+            document.getElementById('btn-voting-text').textContent = votingActive ? 'Отменить голосование' : 'Голосование';
+
+            document.getElementById('my-eliminated-badge').classList.toggle('hidden', !me?.eliminated);
+            const limit = getPlayerRoundLimit(me);
+            const used = (currentRoomData.roundReveals || {})[currentUser.uid] || 0;
+            document.getElementById('round-quota-text').textContent = `Открыто в круге: ${used} / ${limit}`;
+            document.getElementById('round-rule-text').innerHTML = round === 1
+                ? 'В 1-м круге первой открывается <strong>Профессия</strong>. Спецспособность даёт 2 открытия в круге.'
+                : 'Открывайте карты согласно лимиту круга.';
+
+            const myGrid = document.getElementById('my-cards-grid');
+            if (me?.cards) {
+                myGrid.innerHTML = CATEGORIES.map(catItem => {
+                    const card = me.cards[catItem.id] || { value: '-', revealed: false };
+                    const mustOpenProf = round === 1 && !me.cards.profession?.revealed && catItem.id === 'profession';
+                    return `
+                        <div class="terminal-card rounded-xl p-4 flex flex-col justify-between gap-3 border ${mustOpenProf ? 'animate-pulse-amber' : card.revealed ? 'border-emerald-500/40' : 'border-slate-800'}">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-mono-tech uppercase text-slate-400 flex items-center gap-1.5">
+                                    <i class="ph-bold ${catItem.icon} text-amber-400"></i> ${catItem.label}
+                                </span>
+                                <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded-full ${card.revealed ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-400'}">
+                                    ${card.revealed ? 'Открыто' : 'Скрыто'}
+                                </span>
+                            </div>
+                            <div class="text-base font-bold text-white">${card.value}</div>
+                            ${!card.revealed ? `
+                                <button data-reveal="${catItem.id}" class="btn-reveal w-full py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 text-xs font-bold transition">
+                                    ${mustOpenProf ? 'Открыть профессию (обязательно)' : 'Открыть всем'}
+                                </button>
+                            ` : `<div class="text-center text-xs font-mono-tech text-emerald-500/70 py-1">Видно всем</div>`}
+                        </div>
+                    `;
+                }).join('');
+                myGrid.querySelectorAll('.btn-reveal').forEach(btn => btn.addEventListener('click', () => revealCard(btn.dataset.reveal)));
+            }
+
+            const votes = currentRoomData.votes || {};
+            const voteCounts = {};
+            Object.values(votes).forEach(tid => { voteCounts[tid] = (voteCounts[tid] || 0) + 1; });
+            const myVote = votes[currentUser.uid];
+
+            const allGrid = document.getElementById('all-players-grid');
+            allGrid.innerHTML = playersArr.map(p => {
+                const count = voteCounts[p.id] || 0;
+                const traitsHtml = CATEGORIES.map(catItem => {
+                    const c = p.cards?.[catItem.id];
+                    const isRev = c?.revealed;
+                    return `
+                        <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-slate-800/60 last:border-0">
+                            <span class="text-slate-400 font-mono-tech">${catItem.label}:</span>
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="font-semibold truncate ${isRev ? 'text-slate-100' : 'text-slate-600 font-mono-tech'}">${isRev ? c.value : '🔒 Скрыто'}</span>
+                                ${isHost ? `<button data-reroll-p="${p.id}" data-reroll-c="${catItem.id}" class="btn-reroll text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 hover:bg-amber-500/30" title="Заменить карту">↻</button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="terminal-card rounded-2xl p-4 border ${p.eliminated ? 'border-rose-500/30 opacity-60' : p.id === currentUser.uid ? 'border-amber-500/30' : 'border-slate-800'} flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <div class="w-8 h-8 rounded-lg ${p.eliminated ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/15 text-amber-400'} flex items-center justify-center shrink-0">
+                                    <i class="ph-bold ${p.eliminated ? 'ph-skull' : p.isHost ? 'ph-crown' : 'ph-user'}"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-white truncate">${p.name} ${p.id === currentUser.uid ? '<span class="text-xs text-amber-400">(Вы)</span>' : ''}</h4>
+                                    ${p.eliminated ? '<span class="text-[10px] font-mono-tech uppercase text-rose-400 font-bold">Изгнан из бункера</span>' : ''}
+                                </div>
+                            </div>
+                            ${votingActive && !p.eliminated ? `
+                                <button data-vote="${p.id}" class="btn-vote px-3 py-1.5 rounded-lg text-xs font-bold transition ${myVote === p.id ? 'bg-rose-500 text-white' : 'bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 border border-rose-500/40'}">
+                                    ${myVote === p.id ? 'Выбрано' : 'Голос'} (${count})
+                                </button>
+                            ` : count > 0 ? `<span class="text-xs font-mono-tech text-rose-400">${count} гол.</span>` : ''}
+                        </div>
+                        <div class="space-y-0.5">${traitsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            allGrid.querySelectorAll('.btn-vote').forEach(btn => btn.addEventListener('click', () => castVote(btn.dataset.vote)));
+            allGrid.querySelectorAll('.btn-reroll').forEach(btn => btn.addEventListener('click', () => hostRerollCard(btn.dataset.rerollP, btn.dataset.rerollC)));
+        }
+
+        // Event Listeners
+        document.getElementById('btn-create-room').addEventListener('click', createRoom);
+        document.getElementById('btn-join-room').addEventListener('click', joinRoom);
+        document.getElementById('btn-leave-room').addEventListener('click', leaveRoom);
+        document.getElementById('btn-copy-code').addEventListener('click', () => copyText(currentRoomCode));
+        document.getElementById('btn-lobby-copy').addEventListener('click', () => copyText(currentRoomCode));
+        document.getElementById('btn-start-game').addEventListener('click', startOrRestartGame);
+        document.getElementById('btn-restart-game').addEventListener('click', startOrRestartGame);
+        document.getElementById('btn-next-turn').addEventListener('click', nextTurn);
+        document.getElementById('btn-swap-health').addEventListener('click', swapHealth);
+        document.getElementById('btn-toggle-voting').addEventListener('click', toggleVoting);
+        document.getElementById('btn-end-voting').addEventListener('click', endVotingAndEliminate);
+
+        // Tabs
+        const tabMy = document.getElementById('tab-my-cards');
+        const tabAll = document.getElementById('tab-all-players');
+        const panelMy = document.getElementById('panel-my-cards');
+        const panelAll = document.getElementById('panel-all-players');
+        tabMy.addEventListener('click', () => {
+            tabMy.className = 'px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm flex items-center gap-2 transition';
+            tabAll.className = 'px-4 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-700 font-semibold text-sm flex items-center gap-2 transition';
+            panelMy.classList.remove('hidden'); panelAll.classList.add('hidden');
+        });
+        tabAll.addEventListener('click', () => {
+            tabAll.className = 'px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm flex items-center gap-2 transition';
+            tabMy.className = 'px-4 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-700 font-semibold text-sm flex items-center gap-2 transition';
+            panelAll.classList.remove('hidden'); panelMy.classList.add('hidden');
+        });
+
+        // Modals
+        const modalRules = document.getElementById('modal-rules');
+        document.getElementById('btn-open-rules').addEventListener('click', () => modalRules.classList.remove('hidden'));
+        document.getElementById('btn-close-rules').addEventListener('click', () => modalRules.classList.add('hidden'));
+
+        const modalDb = document.getElementById('modal-db');
+        const openDb = () => modalDb.classList.remove('hidden');
+        const closeDb = () => modalDb.classList.add('hidden');
+        document.getElementById('btn-open-db').addEventListener('click', openDb);
+        document.getElementById('btn-lobby-open-db').addEventListener('click', openDb);
+        document.getElementById('btn-close-db').addEventListener('click', closeDb);
+        document.getElementById('btn-add-custom-item').addEventListener('click', addCustomItem);
+        document.getElementById('db-new-value').addEventListener('keydown', (e) => { if (e.key === 'Enter') addCustomItem(); });
+        document.getElementById('input-room-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinRoom(); });
+
+        populateDbCategories();
+        initFirebase();
+    </script>
+</body>
+</html>
