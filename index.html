@@ -1,16 +1,13 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>БУНКЕР — Онлайн Гра</title>
-    <!-- Tailwind CSS -->
+    <title>БУНКЕР — Онлайн Игра</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fonts: JetBrains Mono & Inter for crisp bunker terminal aesthetics -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Icons: Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <style>
@@ -18,15 +15,13 @@
             font-family: 'Inter', sans-serif;
             background-color: #0a0c0e;
             color: #e2e8f0;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 45%),
                 radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.04) 0%, transparent 45%);
             min-height: 100vh;
             overflow-x: hidden;
         }
-        .font-mono-tech {
-            font-family: 'JetBrains Mono', monospace;
-        }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
         .terminal-card {
             background: rgba(17, 21, 26, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -35,10 +30,6 @@
         .terminal-card-amber {
             background: rgba(24, 20, 14, 0.85);
             border: 1px solid rgba(245, 158, 11, 0.28);
-        }
-        .terminal-card-emerald {
-            background: rgba(12, 24, 20, 0.85);
-            border: 1px solid rgba(16, 185, 129, 0.28);
         }
         .scanline {
             position: fixed;
@@ -49,38 +40,27 @@
             z-index: 50;
             opacity: 0.35;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0f1318; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
-
         @keyframes pulse-border {
             0%, 100% { border-color: rgba(245, 158, 11, 0.4); }
             50% { border-color: rgba(245, 158, 11, 0.9); }
         }
-        .animate-pulse-amber {
-            animation: pulse-border 2s infinite;
-        }
+        .animate-pulse-amber { animation: pulse-border 2s infinite; }
         @keyframes fade-in {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in {
-            animation: fade-in 0.25s ease-out forwards;
-        }
+        .animate-fade-in { animation: fade-in 0.25s ease-out forwards; }
     </style>
 </head>
 <body class="relative antialiased selection:bg-amber-500 selection:text-black">
-    <!-- Subtle CRT scanline overlay -->
     <div class="scanline"></div>
-
-    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-    <!-- Main App Container -->
     <div id="app" class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col min-h-screen">
-
         <!-- Header -->
         <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800/80 mb-5">
             <div class="flex items-center gap-3">
@@ -91,170 +71,191 @@
                     <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-100 flex items-center gap-2">
                         БУНКЕР <span class="text-xs font-mono-tech font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">ONLINE</span>
                     </h1>
-                    <p class="text-xs text-slate-400 font-mono-tech">ПРОТОКОЛ ВИЖИВАННЯ // V2.4</p>
+                    <p class="text-xs text-slate-400 font-mono-tech">ПРОТОКОЛ ВЫЖИВАНИЯ // V3.1</p>
                 </div>
             </div>
 
-            <!-- Room Controls (shown when inside a room) -->
             <div id="header-room-controls" class="hidden flex items-center gap-2 flex-wrap">
-                <button id="btn-copy-code" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-amber-400 font-mono-tech text-sm font-bold transition active:scale-95" title="Скопіювати код кімнати">
+                <button id="btn-copy-code" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-amber-400 font-mono-tech text-sm font-bold transition active:scale-95">
                     <i class="ph-bold ph-copy"></i>
                     <span id="header-room-code">-----</span>
                 </button>
+                <button id="btn-open-rules" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-sm font-medium transition active:scale-95">
+                    <i class="ph-bold ph-book-open"></i>
+                    <span class="hidden sm:inline">Правила</span>
+                </button>
                 <button id="btn-open-db" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-sm font-medium transition active:scale-95">
                     <i class="ph-bold ph-database"></i>
-                    <span class="hidden sm:inline">База карток</span>
+                    <span class="hidden sm:inline">База карт</span>
                 </button>
                 <button id="btn-leave-room" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-sm font-medium transition active:scale-95">
                     <i class="ph-bold ph-sign-out"></i>
-                    <span class="hidden sm:inline">Вийти</span>
+                    <span class="hidden sm:inline">Выйти</span>
                 </button>
             </div>
         </header>
 
-        <!-- VIEW 1: ENTRY / HOME SCREEN -->
+        <!-- VIEW 1: HOME -->
         <main id="view-home" class="flex-1 flex items-center justify-center py-6">
             <div class="w-full max-w-md terminal-card rounded-2xl p-6 sm:p-8 shadow-2xl animate-fade-in">
                 <div class="text-center mb-6">
                     <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 mb-3">
                         <i class="ph-duotone ph-shield-warning text-3xl"></i>
                     </div>
-                    <h2 class="text-2xl font-bold text-white">Вхід до терміналу</h2>
-                    <p class="text-sm text-slate-400 mt-1">Назвіть себе та створіть нову кімнату або приєднайтесь до друзів за кодом.</p>
+                    <h2 class="text-2xl font-bold text-white">Вход в терминал</h2>
+                    <p class="text-sm text-slate-400 mt-1">Укажите позывной и создайте комнату или зайдите по коду.</p>
                 </div>
 
                 <div class="space-y-4">
                     <div>
-                        <label for="input-nickname" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-400 mb-1.5">Ваш позивний (Ім'я)</label>
-                        <input id="input-nickname" type="text" maxlength="20" placeholder="Наприклад: Дракон Олег" 
+                        <label for="input-nickname" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-400 mb-1.5">Ваш позывной (Имя)</label>
+                        <input id="input-nickname" type="text" maxlength="20" placeholder="Например: Алексей"
                             class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white placeholder-slate-500 outline-none transition font-medium">
                     </div>
-
-                    <div class="pt-2">
-                        <button id="btn-create-room" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
-                            <i class="ph-bold ph-plus-circle text-xl"></i>
-                            Створити кімнату
-                        </button>
-                    </div>
+                    <button id="btn-create-room" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                        <i class="ph-bold ph-plus-circle text-xl"></i> Создать комнату
+                    </button>
 
                     <div class="relative flex py-2 items-center">
                         <div class="flex-grow border-t border-slate-800"></div>
-                        <span class="flex-shrink mx-3 text-xs font-mono-tech text-slate-500 uppercase">Або приєднатися</span>
+                        <span class="flex-shrink mx-3 text-xs font-mono-tech text-slate-500 uppercase">Или войти</span>
                         <div class="flex-grow border-t border-slate-800"></div>
                     </div>
 
                     <div class="flex gap-2">
-                        <input id="input-room-code" type="text" maxlength="5" placeholder="КОД" 
+                        <input id="input-room-code" type="text" maxlength="5" placeholder="КОД"
                             class="flex-1 px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-400 font-mono-tech font-bold uppercase tracking-widest text-center placeholder-slate-600 outline-none transition">
                         <button id="btn-join-room" class="px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 font-bold flex items-center gap-1.5 transition active:scale-[0.98]">
-                            <i class="ph-bold ph-sign-in text-lg"></i>
-                            Увійти
+                            <i class="ph-bold ph-sign-in text-lg"></i> Войти
                         </button>
                     </div>
                 </div>
 
                 <div class="mt-6 pt-4 border-t border-slate-800/80 text-center">
                     <span id="connection-status" class="inline-flex items-center gap-1.5 text-xs font-mono-tech text-slate-400">
-                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                        Підключення до мережі бункера...
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Подключение к сети бункера...
                     </span>
                 </div>
             </div>
         </main>
 
-        <!-- VIEW 2: LOBBY SCREEN -->
+        <!-- VIEW 2: LOBBY -->
         <main id="view-lobby" class="hidden flex-1 animate-fade-in">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                <!-- Left: Room Info & Host Controls -->
                 <div class="lg:col-span-1 space-y-4">
                     <div class="terminal-card-amber rounded-2xl p-5">
-                        <p class="text-xs font-mono-tech text-amber-400/80 uppercase tracking-wider mb-1">Код доступу до кімнати</p>
+                        <p class="text-xs font-mono-tech text-amber-400/80 uppercase tracking-wider mb-1">Код комнаты</p>
                         <div class="flex items-center justify-between gap-2 bg-slate-950/70 rounded-xl p-3 border border-amber-500/20">
                             <span id="lobby-room-code" class="text-3xl font-mono-tech font-extrabold tracking-widest text-amber-400">-----</span>
-                            <button id="btn-lobby-copy" class="p-2.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 transition active:scale-95" title="Скопіювати код">
+                            <button id="btn-lobby-copy" class="p-2.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 transition active:scale-95">
                                 <i class="ph-bold ph-copy text-xl"></i>
                             </button>
                         </div>
-                        <p class="text-xs text-slate-400 mt-3 leading-relaxed">
-                            Передайте цей код друзям. Коли всі зберуться, ведучий розпочне роздачу карток та обере катастрофу.
+                        <p class="text-xs text-slate-400 mt-3">
+                            В 1-м круге все по очереди открывают <strong>Профессию</strong>. Если выпала спецспособность — можно открыть 2 карты за круг.
                         </p>
                     </div>
 
                     <div id="lobby-host-panel" class="hidden terminal-card rounded-2xl p-5 space-y-3">
                         <h3 class="text-sm font-mono-tech uppercase tracking-wider text-emerald-400 flex items-center gap-2">
-                            <i class="ph-bold ph-crown"></i> Панель ведучого
+                            <i class="ph-bold ph-crown"></i> Панель ведущего
                         </h3>
                         <button id="btn-start-game" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
-                            <i class="ph-bold ph-play text-xl"></i>
-                            Почати гру (Роздати карти)
+                            <i class="ph-bold ph-play text-xl"></i> Начать игру
                         </button>
                         <button id="btn-lobby-open-db" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-sm flex items-center justify-center gap-2 transition">
-                            <i class="ph-bold ph-plus-square text-amber-400"></i>
-                            Додати свої характеристики в базу
+                            <i class="ph-bold ph-plus-square text-amber-400"></i> База карт комнаты
                         </button>
                     </div>
 
                     <div id="lobby-waiting-panel" class="hidden terminal-card rounded-2xl p-5 text-center">
                         <i class="ph-duotone ph-hourglass text-3xl text-amber-400 animate-pulse mb-2"></i>
-                        <p class="text-sm font-medium text-slate-200">Очікування ведучого...</p>
-                        <p class="text-xs text-slate-400 mt-1">Ведучий ось-ось роздасть картки. Поки що можете поповнити базу кумедних характеристик!</p>
+                        <p class="text-sm font-medium text-slate-200">Ожидание ведущего...</p>
+                        <p class="text-xs text-slate-400 mt-1">Ведущий скоро раздаст карты.</p>
                     </div>
                 </div>
 
-                <!-- Right: Players List -->
                 <div class="lg:col-span-2 terminal-card rounded-2xl p-5 flex flex-col">
                     <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
                         <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                            <i class="ph-bold ph-users text-amber-400"></i>
-                            Учасники у шлюзі
+                            <i class="ph-bold ph-users text-amber-400"></i> Участники
                         </h3>
                         <span id="lobby-player-count" class="px-2.5 py-1 rounded-full bg-slate-800 text-xs font-mono-tech font-bold text-slate-300">0</span>
                     </div>
-                    <div id="lobby-players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <!-- Player cards injected here -->
-                    </div>
+                    <div id="lobby-players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
             </div>
         </main>
 
-        <!-- VIEW 3: ACTIVE GAME SCREEN -->
+        <!-- VIEW 3: GAME -->
         <main id="view-game" class="hidden flex-1 space-y-5 animate-fade-in">
-            <!-- Top Banner: Catastrophe & Bunker Legend -->
+            <!-- Catastrophe & Bunker -->
             <section class="terminal-card-amber rounded-2xl p-4 sm:p-5 shadow-xl">
                 <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
                     <div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-mono-tech font-bold uppercase tracking-wider text-rose-400 mb-1">
-                            <i class="ph-bold ph-warning"></i> Катастрофа
-                        </span>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-mono-tech font-bold uppercase tracking-wider text-rose-400">
+                                <i class="ph-bold ph-warning"></i> Катастрофа
+                            </span>
+                            <span id="round-badge" class="text-xs font-mono-tech font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                                Раунд 1: Профессии
+                            </span>
+                            <span id="turn-badge" class="text-xs font-mono-tech font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                Ход: -
+                            </span>
+                        </div>
                         <h2 id="game-catastrophe-title" class="text-xl sm:text-2xl font-extrabold text-white">...</h2>
                     </div>
-                    <!-- Host Game Controls -->
+
                     <div id="game-host-controls" class="hidden flex items-center gap-2 flex-wrap">
+                        <button id="btn-next-turn" class="px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-skip-forward"></i> Следующий ход
+                        </button>
                         <button id="btn-toggle-voting" class="px-3 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-400 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
-                            <i class="ph-bold ph-gavel"></i>
-                            <span id="btn-voting-text">Голосування</span>
+                            <i class="ph-bold ph-gavel"></i> <span id="btn-voting-text">Голосование</span>
                         </button>
                         <button id="btn-restart-game" class="px-3 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
-                            <i class="ph-bold ph-arrows-clockwise"></i>
-                            Нова роздача
+                            <i class="ph-bold ph-arrows-clockwise"></i> Новая раздача
                         </button>
                     </div>
                 </div>
                 <p id="game-catastrophe-desc" class="text-sm text-slate-300 leading-relaxed mb-3"></p>
                 <div class="flex flex-wrap gap-2 pt-3 border-t border-amber-500/20 text-xs font-mono-tech">
                     <span class="px-2.5 py-1 rounded-lg bg-slate-950/70 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                        <i class="ph-bold ph-cube"></i> <span id="bunker-area">Площа: -</span>
+                        <i class="ph-bold ph-cube"></i> <span id="bunker-area">Площадь: -</span>
                     </span>
                     <span class="px-2.5 py-1 rounded-lg bg-slate-950/70 text-amber-400 border border-amber-500/20 flex items-center gap-1.5">
-                        <i class="ph-bold ph-clock"></i> <span id="bunker-duration">Час: -</span>
+                        <i class="ph-bold ph-clock"></i> <span id="bunker-duration">Срок: -</span>
                     </span>
                     <span class="px-2.5 py-1 rounded-lg bg-slate-950/70 text-sky-400 border border-sky-500/20 flex items-center gap-1.5">
-                        <i class="ph-bold ph-sparkle"></i> <span id="bunker-feature">Особливість: -</span>
+                        <i class="ph-bold ph-sparkle"></i> <span id="bunker-feature">Особенность: -</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-950/70 text-fuchsia-300 border border-fuchsia-500/20 flex items-center gap-1.5">
+                        <i class="ph-bold ph-users-four"></i> <span id="bunker-slots">Мест: -</span>
                     </span>
                 </div>
             </section>
 
-            <!-- Voting Banner (shown when voting is active) -->
+            <!-- Doctor Health Swap Panel -->
+            <section id="doctor-action-panel" class="hidden terminal-card rounded-2xl p-4 border border-emerald-500/30">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-emerald-400 flex items-center gap-1.5">
+                            <i class="ph-bold ph-first-aid-kit"></i> Медпротокол: обмен здоровьем
+                        </h3>
+                        <p class="text-xs text-slate-400">Врач может обменяться картой «Здоровье» с игроком. Ведущий может провести обмен между любыми двумя игроками.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="swap-player-a" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white"></select>
+                        <select id="swap-player-b" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white"></select>
+                        <button id="btn-swap-health" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+                            Обменять здоровье
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Voting Banner -->
             <section id="voting-banner" class="hidden terminal-card rounded-2xl p-4 border-rose-500/50 animate-pulse-amber">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
@@ -262,845 +263,38 @@
                             <i class="ph-bold ph-gavel text-xl"></i>
                         </div>
                         <div>
-                            <h3 class="font-bold text-rose-400 text-sm sm:text-base uppercase tracking-wide">Триває голосування за вигнання!</h3>
-                            <p class="text-xs text-slate-300">Оберіть учасника у списку нижче, щоб проголосувати проти нього.</p>
+                            <h3 class="font-bold text-rose-400 text-sm sm:text-base uppercase">Идёт голосование за изгнание!</h3>
+                            <p class="text-xs text-slate-300">Выберите участника во вкладке «Участники».</p>
                         </div>
                     </div>
                     <button id="btn-end-voting" class="hidden px-4 py-2 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs sm:text-sm transition">
-                        Завершити та вигнати
+                        Завершить и изгнать
                     </button>
                 </div>
             </section>
 
-            <!-- Navigation Tabs for Mobile/Desktop convenience -->
+            <!-- Tabs -->
             <div class="flex gap-2 border-b border-slate-800 pb-2">
                 <button id="tab-my-cards" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
-                    <i class="ph-bold ph-identification-card text-lg"></i>
-                    Мої картки
+                    <i class="ph-bold ph-identification-card text-lg"></i> Мои карты
                 </button>
                 <button id="tab-all-players" class="px-4 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-700 font-semibold text-sm flex items-center gap-2 transition">
-                    <i class="ph-bold ph-users-three text-lg"></i>
-                    Учасники (<span id="tab-players-count">0</span>)
+                    <i class="ph-bold ph-users-three text-lg"></i> Участники (<span id="tab-players-count">0</span>)
                 </button>
             </div>
 
-            <!-- MY CARDS PANEL -->
+            <!-- MY CARDS -->
             <section id="panel-my-cards" class="space-y-4">
                 <div id="my-eliminated-badge" class="hidden p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-400 text-center font-bold">
-                    <i class="ph-bold ph-skull mr-1"></i> Вас було вигнано з бункера! Ви можете спостерігати за грою.
+                    <i class="ph-bold ph-skull mr-1"></i> Вас изгнали из бункера! Вы можете наблюдать за игрой.
                 </div>
-                <p class="text-xs text-slate-400">
-                    Натискайте кнопку <strong class="text-emerald-400">«Відкрити всім»</strong> на потрібній картці у свій хід. Інші гравці одразу побачать цю характеристику!
-                </p>
-                <div id="my-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <!-- Individual trait cards injected here -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                    <span id="round-rule-text">В 1-м круге обязательно открывается <strong>Профессия</strong>.</span>
+                    <span id="round-quota-text" class="font-mono-tech text-amber-300">Открыто в круге: 0 / 1</span>
                 </div>
+                <div id="my-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </section>
 
-            <!-- ALL PLAYERS PANEL -->
+            <!-- ALL PLAYERS -->
             <section id="panel-all-players" class="hidden space-y-4">
-                <div id="all-players-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- All players' revealed cards injected here -->
-                </div>
-            </section>
-        </main>
-
-    </div>
-
-    <!-- MODAL: CUSTOM CHARACTERISTICS DATABASE MANAGER -->
-    <div id="modal-db" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-        <div class="w-full max-w-2xl terminal-card rounded-2xl border border-emerald-500/30 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-in">
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800">
-                <div>
-                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="ph-bold ph-database text-emerald-400"></i>
-                        База карток кімнати
-                    </h3>
-                    <p class="text-xs text-slate-400">Додавайте свої кумедні характеристики! Вони автоматично з'являться при новій роздачі.</p>
-                </div>
-                <button id="btn-close-db" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition">
-                    <i class="ph-bold ph-x text-xl"></i>
-                </button>
-            </div>
-
-            <!-- Modal Body -->
-            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
-                <!-- Add Form -->
-                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                            <label class="block text-xs font-mono-tech text-slate-400 mb-1">Категорія</label>
-                            <select id="db-category-select" class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-emerald-500">
-                                <!-- Options filled by JS -->
-                            </select>
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-mono-tech text-slate-400 mb-1">Нова характеристика</label>
-                            <div class="flex gap-2">
-                                <input id="db-new-value" type="text" maxlength="80" placeholder="Наприклад: Кіт-чародій" 
-                                    class="flex-1 px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 outline-none focus:border-emerald-500">
-                                <button id="btn-add-custom-item" class="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition active:scale-95">
-                                    Додати
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Custom Items List -->
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <h4 class="text-xs font-mono-tech uppercase tracking-wider text-slate-400">Додані вами картки у цій кімнаті</h4>
-                        <span id="db-custom-count" class="text-xs font-mono-tech text-emerald-400">0</span>
-                    </div>
-                    <div id="db-custom-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-                        <!-- Custom items list -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Firebase SDK & Game Logic -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // ==========================================
-        // 1. BUILT-IN FUNNY CHARACTERISTICS DATABASE
-        // ==========================================
-        const CATEGORIES = [
-            { id: 'race', label: 'Стать / Раса', icon: 'ph-alien' },
-            { id: 'age', label: 'Вік', icon: 'ph-calendar' },
-            { id: 'physique', label: 'Статура', icon: 'ph-barbell' },
-            { id: 'profession', label: 'Професія', icon: 'ph-briefcase' },
-            { id: 'health', label: 'Здоров\'я', icon: 'ph-heartbeat' },
-            { id: 'hobby', label: 'Хобі', icon: 'ph-palette' },
-            { id: 'luggage', label: 'Багаж', icon: 'ph-backpack' },
-            { id: 'phobia', label: 'Фобія', icon: 'ph-ghost' },
-            { id: 'extra', label: 'Додатково', icon: 'ph-info' }
-        ];
-
-        const DEFAULT_DB = {
-            race: [
-                'Чоловік', 'Жінка', 'Дракон', 'Ельф', 'Орк', 'Кіборг', 'Розумний кіт',
-                'Вампір', 'Інопланетянин', 'Гоблін', 'Фея', 'Гном', 'Привид', 'Рептилоїд',
-                'Кентавр', 'Капібара-гуманоїд', 'Розумний тостер', 'Бойовий хом\'як'
-            ],
-            age: [], // Dynamically generated from 2 to 200
-            physique: [
-                'Дрищавий', 'Упитаний', 'В хорошій формі', 'Накачаний', 'Пузатий',
-                'Як сірник', 'Шафа 2х2', 'Круглий як колобок', 'Жилавий', 'Пишний',
-                'Астенічний', 'Велетенський', 'Мініатюрний', 'Спортивний', 'Незграбний'
-            ],
-            profession: [
-                'Програміст', 'Сантехнік', 'Тамада', 'Астрофізик', 'Шаман', 'Бариста',
-                'Хірург', 'Тіктокер', 'Тестувальник диванів', 'Військовий медик', 'Фермер',
-                'Електрик', 'Бармен', 'Інженер-конструктор', 'Кухар', 'Ветеринар',
-                'Фокусник', 'Пілот дрона', 'Біолог', 'Продавець шаурми', 'Сварщик 6-го розряду'
-            ],
-            health: [
-                'Абсолютно здоровий', 'Алергія на сонце', 'Лунатизм', 'Астма',
-                'Поганий зір (-6)', 'Постійно чхає', 'Імунітет до радіації',
-                'Болять коліна на погоду', 'Цукровий діабет', 'Хропіння на 100 дБ',
-                'Клаустрофобія', 'Легка шизофренія', 'Немає одного зуба',
-                'Супершвидкий метаболізм', 'Алергія на пил', 'Ідеальний слух'
-            ],
-            hobby: [
-                'Вирощування кактусів', 'Ремонт старої техніки', 'Гра на баяні', 'Паркур',
-                'Кулінарія з нічого', 'Риболовля', 'Полювання з луком', 'Колекціонування кришечок',
-                'Вишивання хрестиком', 'Хімічні експерименти в гаражі', 'Медитація',
-                'Розбір зброї', 'Шахи', 'Професійне лежання на дивані', 'Співи у душі'
-            ],
-            luggage: [
-                'Аптечка', 'Ящик тушонки', 'Гітара', 'Сокира', '10 рулонів туалетного паперу',
-                'Набір інструментів', 'Насіння овочів', 'Ліхтарик без батарейок',
-                '5 літрів самогону', 'Фільтр для води', 'Сковорідка', 'Мотузка 20 м',
-                'Ноутбук із мемами', 'Спальний мішок', 'Запальничка', 'Пачка солі'
-            ],
-            phobia: [
-                'Боїться темряви', 'Арахнофобія (павуки)', 'Боїться клоунів', 'Боїться висоти',
-                'Мізофобія (мікроби)', 'Замкнутий простір', 'Гучні звуки', 'Боїться комарів',
-                'Власної тіні', 'Гемофобія (кров)', 'Боїться голубів', 'Аквафобія (вода)',
-                'Соціофобія (люди)', 'Боїться тиші'
-            ],
-            extra: [
-                'Знає код від сейфа з їжею', 'Вміє робити самогон', 'Служив у спецназі',
-                'Має карту сусіднього бункера', 'Розмовляє уві сні', 'Добре розбирається в грибах',
-                'Знає 3 мови', 'Колись виграв у лотерею', 'Може завести авто без ключа',
-                'Вміє грати на укулеле', 'Спить по 3 години на добу', 'Має диплом психолога'
-            ],
-            catastrophe: [
-                { title: 'Зомбі-апокаліпсис', desc: 'Невідомий вірус перетворив більшість населення на голодних зомбі. Міста палають, вижили лише ті, хто встиг сховатися.' },
-                { title: 'Падіння метеорита', desc: 'Гігантський астероїд врізався в океан. Пилова хмара закрила сонце на роки, температура стрімко падає.' },
-                { title: 'Повстання машин', desc: 'Штучний інтелект вирішив, що люди заважають планеті. Дрони та роботи патрулюють поверхню.' },
-                { title: 'Вічна зима', desc: 'Раптова зміна клімату перетворила Землю на крижану пустелю з температурою -50°C влітку.' },
-                { title: 'Ядерна війна', desc: 'Світові держави обмінялися ударами. Поверхня заражена радіацією, вийти назовні без захисту неможливо.' },
-                { title: 'Навала гігантських голубів', desc: 'Мутовані 3-метрові голуби захопили міста й забирають усю їжу. Вони не знають пощади.' }
-            ]
-        };
-
-        const BUNKER_FEATURES = [
-            'Підземний сад', 'Майстерня з 3D-принтером', 'Велика бібліотека', 'Тренажерний зал',
-            'Склад консервів на 2 роки', 'Міні-броварня', 'Медпункт з хірургією', 'Ігрова приставка'
-        ];
-        const BUNKER_AREAS = ['120 м²', '250 м²', '400 м²', '85 м²', '300 м²'];
-        const BUNKER_DURATIONS = ['1 рік', '2 роки', '5 років', '10 років', '6 місяців'];
-
-        // ==========================================
-        // 2. STATE & FIREBASE SETUP
-        // ==========================================
-        const appId = 'bunker-game-b4df0';
-        const firebaseConfig = {
-            apiKey: "AIzaSyChLqu6WKNE71jzEthPjz-kmthXvHNc3DY",
-            authDomain: "bunker-game-b4df0.firebaseapp.com",
-            projectId: "bunker-game-b4df0",
-            storageBucket: "bunker-game-b4df0.firebasestorage.app",
-            messagingSenderId: "799632036324",
-            appId: "1:799632036324:web:9d9d523be0d8b6da6677f1"
-        };
-
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let currentRoomCode = null;
-        let currentRoomData = null;
-        let unsubscribeRoom = null;
-        let activeTab = 'my-cards';
-
-        // DOM Elements
-        const views = {
-            home: document.getElementById('view-home'),
-            lobby: document.getElementById('view-lobby'),
-            game: document.getElementById('view-game')
-        };
-
-        function showToast(msg, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            const colors = {
-                info: 'bg-slate-900/95 border-amber-500/40 text-amber-300',
-                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-300',
-                error: 'bg-rose-950/95 border-rose-500/50 text-rose-300'
-            };
-            el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-medium flex items-center gap-2 animate-fade-in ${colors[type] || colors.info}`;
-            el.innerHTML = `<i class="ph-bold ${type === 'error' ? 'ph-warning-circle' : type === 'success' ? 'ph-check-circle' : 'ph-info'} text-lg"></i><span>${msg}</span>`;
-            container.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transition = 'opacity 0.3s';
-                setTimeout(() => el.remove(), 300);
-            }, 3000);
-        }
-
-        function copyText(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast(`Скопійовано: ${text}`, 'success');
-            } catch (e) {
-                showToast('Не вдалося скопіювати', 'error');
-            }
-            document.body.removeChild(ta);
-        }
-
-        function generateRoomCode() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let code = '';
-            for (let i = 0; i < 5; i++) {
-                code += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return code;
-        }
-
-        function getRandomItem(arr) {
-            return arr[Math.floor(Math.random() * arr.length)];
-        }
-
-        function buildCardsForPlayer(customDb = {}) {
-            const cards = {};
-            CATEGORIES.forEach(cat => {
-                if (cat.id === 'age') {
-                    const customAges = customDb.age || [];
-                    if (customAges.length > 0 && Math.random() < 0.25) {
-                        cards.age = { value: getRandomItem(customAges), revealed: false };
-                    } else {
-                        const randAge = Math.floor(Math.random() * (200 - 2 + 1)) + 2;
-                        cards.age = { value: `${randAge} р.`, revealed: false };
-                    }
-                } else {
-                    const pool = [...(DEFAULT_DB[cat.id] || []), ...(customDb[cat.id] || [])];
-                    cards[cat.id] = { value: getRandomItem(pool), revealed: false };
-                }
-            });
-            return cards;
-        }
-
-        // Initialize Firebase Auth
-        async function initFirebase() {
-            const statusEl = document.getElementById('connection-status');
-            if (!firebaseConfig) {
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Офлайн-режим (без конфігу БД)`;
-                return;
-            }
-            try {
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-                currentUser = auth.currentUser;
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Термінал підключено`;
-            } catch (err) {
-                console.error('Firebase init error:', err);
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Помилка підключення`;
-                showToast('Помилка підключення до сервера', 'error');
-            }
-        }
-
-        function getRoomDocRef(code) {
-            return doc(db, 'artifacts', appId, 'public', 'data', 'bunker_rooms', code);
-        }
-
-        // ==========================================
-        // 3. ROOM ACTIONS (CREATE / JOIN / LEAVE)
-        // ==========================================
-        async function createRoom() {
-            const nickname = document.getElementById('input-nickname').value.trim();
-            if (!nickname) {
-                showToast('Будь ласка, введіть своє ім\'я!', 'error');
-                return;
-            }
-            if (!currentUser || !db) {
-                showToast('Немає підключення до бази даних', 'error');
-                return;
-            }
-            const code = generateRoomCode();
-            const roomData = {
-                code,
-                hostId: currentUser.uid,
-                status: 'lobby', // lobby | playing
-                catastrophe: null,
-                bunker: null,
-                votingActive: false,
-                votes: {}, // { voterId: targetPlayerId }
-                customDb: {}, // { race: ['...'], ... }
-                players: {
-                    [currentUser.uid]: {
-                        id: currentUser.uid,
-                        name: nickname,
-                        isHost: true,
-                        eliminated: false,
-                        cards: {}
-                    }
-                },
-                createdAt: Date.now()
-            };
-            try {
-                await setDoc(getRoomDocRef(code), roomData);
-                subscribeToRoom(code);
-                showToast(`Кімнату ${code} створено!`, 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Не вдалося створити кімнату', 'error');
-            }
-        }
-
-        async function joinRoom() {
-            const nickname = document.getElementById('input-nickname').value.trim();
-            const code = document.getElementById('input-room-code').value.trim().toUpperCase();
-            if (!nickname) {
-                showToast('Спочатку введіть своє ім\'я!', 'error');
-                return;
-            }
-            if (code.length < 4) {
-                showToast('Введіть коректний код кімнати', 'error');
-                return;
-            }
-            if (!currentUser || !db) {
-                showToast('Немає підключення до бази даних', 'error');
-                return;
-            }
-            try {
-                const ref = getRoomDocRef(code);
-                const snap = await getDoc(ref);
-                if (!snap.exists()) {
-                    showToast('Кімнату з таким кодом не знайдено!', 'error');
-                    return;
-                }
-                const data = snap.data();
-                const isAlreadyIn = !!data.players[currentUser.uid];
-                const playerPayload = isAlreadyIn 
-                    ? { ...data.players[currentUser.uid], name: nickname }
-                    : {
-                        id: currentUser.uid,
-                        name: nickname,
-                        isHost: false,
-                        eliminated: false,
-                        cards: data.status === 'playing' ? buildCardsForPlayer(data.customDb || {}) : {}
-                    };
-                await updateDoc(ref, {
-                    [`players.${currentUser.uid}`]: playerPayload
-                });
-                subscribeToRoom(code);
-                showToast(`Ви приєдналися до ${code}`, 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Помилка входу в кімнату', 'error');
-            }
-        }
-
-        function leaveRoom() {
-            if (unsubscribeRoom) {
-                unsubscribeRoom();
-                unsubscribeRoom = null;
-            }
-            currentRoomCode = null;
-            currentRoomData = null;
-            switchView('home');
-            document.getElementById('header-room-controls').classList.add('hidden');
-        }
-
-        function subscribeToRoom(code) {
-            if (unsubscribeRoom) unsubscribeRoom();
-            currentRoomCode = code;
-            document.getElementById('header-room-code').textContent = code;
-            document.getElementById('lobby-room-code').textContent = code;
-            document.getElementById('header-room-controls').classList.remove('hidden');
-
-            unsubscribeRoom = onSnapshot(getRoomDocRef(code), (snap) => {
-                if (!snap.exists()) {
-                    showToast('Кімнату було видалено', 'error');
-                    leaveRoom();
-                    return;
-                }
-                currentRoomData = snap.data();
-                renderRoom();
-            }, (err) => {
-                console.error('Snapshot error:', err);
-                showToast('Втрачено зв\'язок з кімнатою', 'error');
-            });
-        }
-
-        // ==========================================
-        // 4. GAMEPLAY ACTIONS
-        // ==========================================
-        async function startOrRestartGame() {
-            if (!currentRoomData || currentRoomData.hostId !== currentUser?.uid) return;
-            const customDb = currentRoomData.customDb || {};
-            const updatedPlayers = {};
-            Object.values(currentRoomData.players).forEach(p => {
-                updatedPlayers[p.id] = {
-                    ...p,
-                    eliminated: false,
-                    cards: buildCardsForPlayer(customDb)
-                };
-            });
-            const catPool = [...DEFAULT_DB.catastrophe, ...(customDb.catastrophe || []).map(t => ({ title: t, desc: 'Власна катастрофа, додана гравцями цієї кімнати.' }))];
-            const catastrophe = getRandomItem(catPool);
-            const bunker = {
-                area: getRandomItem(BUNKER_AREAS),
-                duration: getRandomItem(BUNKER_DURATIONS),
-                feature: getRandomItem(BUNKER_FEATURES)
-            };
-            try {
-                await updateDoc(getRoomDocRef(currentRoomCode), {
-                    status: 'playing',
-                    catastrophe,
-                    bunker,
-                    votingActive: false,
-                    votes: {},
-                    players: updatedPlayers
-                });
-                showToast('Нову гру розпочато! Картки роздано.', 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Помилка старту гри', 'error');
-            }
-        }
-
-        async function revealCard(catId) {
-            if (!currentRoomData || !currentUser) return;
-            try {
-                await updateDoc(getRoomDocRef(currentRoomCode), {
-                    [`players.${currentUser.uid}.cards.${catId}.revealed`]: true
-                });
-                showToast('Картку відкрито всім учасникам!', 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Не вдалося відкрити картку', 'error');
-            }
-        }
-
-        async function toggleVoting() {
-            if (!currentRoomData || currentRoomData.hostId !== currentUser?.uid) return;
-            try {
-                await updateDoc(getRoomDocRef(currentRoomCode), {
-                    votingActive: !currentRoomData.votingActive,
-                    votes: {}
-                });
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        async function castVote(targetId) {
-            if (!currentRoomData || !currentRoomData.votingActive || !currentUser) return;
-            const me = currentRoomData.players[currentUser.uid];
-            if (me?.eliminated) {
-                showToast('Вигнані гравці не можуть голосувати', 'error');
-                return;
-            }
-            try {
-                await updateDoc(getRoomDocRef(currentRoomCode), {
-                    [`votes.${currentUser.uid}`]: targetId
-                });
-                showToast('Ваш голос зараховано!', 'info');
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        async function endVotingAndEliminate() {
-            if (!currentRoomData || currentRoomData.hostId !== currentUser?.uid) return;
-            const votes = currentRoomData.votes || {};
-            const tally = {};
-            Object.values(votes).forEach(targetId => {
-                tally[targetId] = (tally[targetId] || 0) + 1;
-            });
-            let maxVotes = 0;
-            let eliminatedId = null;
-            Object.entries(tally).forEach(([id, count]) => {
-                if (count > maxVotes) {
-                    maxVotes = count;
-                    eliminatedId = id;
-                }
-            });
-            try {
-                const updates = { votingActive: false, votes: {} };
-                if (eliminatedId) {
-                    updates[`players.${eliminatedId}.eliminated`] = true;
-                }
-                await updateDoc(getRoomDocRef(currentRoomCode), updates);
-                if (eliminatedId && currentRoomData.players[eliminatedId]) {
-                    showToast(`Вигнано: ${currentRoomData.players[eliminatedId].name}`, 'info');
-                } else {
-                    showToast('Голосування завершено без вигнання', 'info');
-                }
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        async function kickPlayer(targetId) {
-            if (!currentRoomData || currentRoomData.hostId !== currentUser?.uid) return;
-            const updatedPlayers = { ...currentRoomData.players };
-            delete updatedPlayers[targetId];
-            try {
-                await updateDoc(getRoomDocRef(currentRoomCode), { players: updatedPlayers });
-                showToast('Гравця видалено з кімнати', 'info');
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        // ==========================================
-        // 5. CUSTOM DATABASE MANAGER
-        // ==========================================
-        function populateDbCategories() {
-            const select = document.getElementById('db-category-select');
-            select.innerHTML = '';
-            CATEGORIES.forEach(c => {
-                const opt = document.createElement('option');
-                opt.value = c.id;
-                opt.textContent = c.label;
-                select.appendChild(opt);
-            });
-            const catOpt = document.createElement('option');
-            catOpt.value = 'catastrophe';
-            catOpt.textContent = 'Катастрофа';
-            select.appendChild(catOpt);
-        }
-
-        function renderCustomDbList() {
-            const listEl = document.getElementById('db-custom-list');
-            const customDb = currentRoomData?.customDb || {};
-            const items = [];
-            Object.entries(customDb).forEach(([catId, arr]) => {
-                const catLabel = catId === 'catastrophe' ? 'Катастрофа' : (CATEGORIES.find(c => c.id === catId)?.label || catId);
-                (arr || []).forEach((val, idx) => {
-                    items.push({ catId, catLabel, val, idx });
-                });
-            });
-            document.getElementById('db-custom-count').textContent = items.length;
-            if (items.length === 0) {
-                listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-500 font-mono-tech">Поки що немає власних карток. Додайте першу вище!</div>`;
-                return;
-            }
-            listEl.innerHTML = items.map(item => `
-                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 text-sm">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="text-[10px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">${item.catLabel}</span>
-                        <span class="text-slate-200 truncate">${item.val}</span>
-                    </div>
-                    <button data-cat="${item.catId}" data-idx="${item.idx}" class="btn-del-custom p-1.5 rounded hover:bg-rose-500/20 text-slate-500 hover:text-rose-400 transition">
-                        <i class="ph-bold ph-trash"></i>
-                    </button>
-                </div>
-            `).join('');
-
-            listEl.querySelectorAll('.btn-del-custom').forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    const catId = btn.dataset.cat;
-                    const idx = Number(btn.dataset.idx);
-                    const arr = [...(currentRoomData.customDb?.[catId] || [])];
-                    arr.splice(idx, 1);
-                    await updateDoc(getRoomDocRef(currentRoomCode), {
-                        [`customDb.${catId}`]: arr
-                    });
-                    showToast('Картку видалено', 'info');
-                });
-            });
-        }
-
-        async function addCustomItem() {
-            const catId = document.getElementById('db-category-select').value;
-            const input = document.getElementById('db-new-value');
-            const val = input.value.trim();
-            if (!val) return;
-            const existing = currentRoomData?.customDb?.[catId] || [];
-            try {
-                await updateDoc(getRoomDocRef(currentRoomCode), {
-                    [`customDb.${catId}`]: [...existing, val]
-                });
-                input.value = '';
-                showToast('Додано до бази кімнати!', 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Не вдалося додати', 'error');
-            }
-        }
-
-        // ==========================================
-        // 6. RENDERING UI
-        // ==========================================
-        function switchView(viewName) {
-            Object.entries(views).forEach(([name, el]) => {
-                el.classList.toggle('hidden', name !== viewName);
-            });
-        }
-
-        function renderRoom() {
-            if (!currentRoomData || !currentUser) return;
-            const isHost = currentRoomData.hostId === currentUser.uid;
-            const playersArr = Object.values(currentRoomData.players || {});
-
-            // Update custom DB modal list if open
-            renderCustomDbList();
-
-            if (currentRoomData.status === 'lobby') {
-                switchView('lobby');
-                document.getElementById('lobby-host-panel').classList.toggle('hidden', !isHost);
-                document.getElementById('lobby-waiting-panel').classList.toggle('hidden', isHost);
-                document.getElementById('lobby-player-count').textContent = playersArr.length;
-
-                const listEl = document.getElementById('lobby-players-list');
-                listEl.innerHTML = playersArr.map(p => `
-                    <div class="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-900/80 border ${p.id === currentUser.uid ? 'border-amber-500/40' : 'border-slate-800'}">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-9 h-9 rounded-lg ${p.isHost ? 'bg-amber-500/20 text-amber-400' : 'bg-slate-800 text-slate-300'} flex items-center justify-center shrink-0">
-                                <i class="ph-bold ${p.isHost ? 'ph-crown' : 'ph-user'} text-lg"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="font-bold text-slate-100 truncate">${p.name} ${p.id === currentUser.uid ? '<span class="text-xs font-normal text-amber-400">(Ви)</span>' : ''}</p>
-                                <p class="text-[11px] font-mono-tech text-slate-400">${p.isHost ? 'Ведучий' : 'Учасник'}</p>
-                            </div>
-                        </div>
-                        ${isHost && p.id !== currentUser.uid ? `
-                            <button data-kick="${p.id}" class="btn-kick p-2 rounded-lg hover:bg-rose-500/20 text-slate-500 hover:text-rose-400 transition" title="Видалити">
-                                <i class="ph-bold ph-x"></i>
-                            </button>
-                        ` : ''}
-                    </div>
-                `).join('');
-
-                listEl.querySelectorAll('.btn-kick').forEach(btn => {
-                    btn.addEventListener('click', () => kickPlayer(btn.dataset.kick));
-                });
-
-            } else {
-                // PLAYING
-                switchView('game');
-                document.getElementById('game-host-controls').classList.toggle('hidden', !isHost);
-                document.getElementById('tab-players-count').textContent = playersArr.length;
-
-                // Catastrophe & Bunker
-                const cat = currentRoomData.catastrophe || {};
-                const bunker = currentRoomData.bunker || {};
-                document.getElementById('game-catastrophe-title').textContent = cat.title || 'Невідома катастрофа';
-                document.getElementById('game-catastrophe-desc').textContent = cat.desc || '';
-                document.getElementById('bunker-area').textContent = `Площа: ${bunker.area || '-'}`;
-                document.getElementById('bunker-duration').textContent = `Час: ${bunker.duration || '-'}`;
-                document.getElementById('bunker-feature').textContent = `Особливість: ${bunker.feature || '-'}`;
-
-                // Voting Banner
-                const votingActive = !!currentRoomData.votingActive;
-                document.getElementById('voting-banner').classList.toggle('hidden', !votingActive);
-                document.getElementById('btn-end-voting').classList.toggle('hidden', !(votingActive && isHost));
-                document.getElementById('btn-voting-text').textContent = votingActive ? 'Скасувати голосування' : 'Голосування';
-
-                // My Cards
-                const me = currentRoomData.players[currentUser.uid];
-                document.getElementById('my-eliminated-badge').classList.toggle('hidden', !me?.eliminated);
-                const myGrid = document.getElementById('my-cards-grid');
-                if (me && me.cards) {
-                    myGrid.innerHTML = CATEGORIES.map(catItem => {
-                        const card = me.cards[catItem.id] || { value: '-', revealed: false };
-                        return `
-                            <div class="terminal-card rounded-xl p-4 flex flex-col justify-between gap-3 border ${card.revealed ? 'border-emerald-500/40 bg-emerald-950/15' : 'border-slate-800'}">
-                                <div class="flex items-start justify-between gap-2">
-                                    <span class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider text-slate-400">
-                                        <i class="ph-bold ${catItem.icon} text-amber-400 text-base"></i>
-                                        ${catItem.label}
-                                    </span>
-                                    ${card.revealed 
-                                        ? `<span class="text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Відкрито</span>`
-                                        : `<span class="text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700"><i class="ph-bold ph-lock-simple"></i> Приховано</span>`
-                                    }
-                                </div>
-                                <div class="text-base sm:text-lg font-bold text-white leading-snug">${card.value}</div>
-                                ${!card.revealed ? `
-                                    <button data-reveal="${catItem.id}" class="btn-reveal w-full py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
-                                        <i class="ph-bold ph-eye"></i> Відкрити всім
-                                    </button>
-                                ` : `
-                                    <div class="text-center text-xs font-mono-tech text-emerald-500/70 py-1.5">Усі учасники бачать цю картку</div>
-                                `}
-                            </div>
-                        `;
-                    }).join('');
-
-                    myGrid.querySelectorAll('.btn-reveal').forEach(btn => {
-                        btn.addEventListener('click', () => revealCard(btn.dataset.reveal));
-                    });
-                }
-
-                // All Players Grid
-                const votes = currentRoomData.votes || {};
-                const voteCounts = {};
-                Object.values(votes).forEach(tid => { voteCounts[tid] = (voteCounts[tid] || 0) + 1; });
-                const myVote = votes[currentUser.uid];
-
-                const allGrid = document.getElementById('all-players-grid');
-                allGrid.innerHTML = playersArr.map(p => {
-                    const count = voteCounts[p.id] || 0;
-                    const traitsHtml = CATEGORIES.map(catItem => {
-                        const c = p.cards?.[catItem.id];
-                        const isRev = c?.revealed;
-                        return `
-                            <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-slate-800/60 last:border-0">
-                                <span class="text-slate-400 font-mono-tech shrink-0">${catItem.label}:</span>
-                                <span class="font-semibold text-right truncate ${isRev ? 'text-slate-100' : 'text-slate-600 font-mono-tech'}">
-                                    ${isRev ? c.value : '🔒 Приховано'}
-                                </span>
-                            </div>
-                        `;
-                    }).join('');
-
-                    return `
-                        <div class="terminal-card rounded-2xl p-4 border ${p.eliminated ? 'border-rose-500/30 opacity-60' : p.id === currentUser.uid ? 'border-amber-500/30' : 'border-slate-800'} flex flex-col gap-3">
-                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800">
-                                <div class="flex items-center gap-2 min-w-0">
-                                    <div class="w-8 h-8 rounded-lg ${p.eliminated ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/15 text-amber-400'} flex items-center justify-center shrink-0">
-                                        <i class="ph-bold ${p.eliminated ? 'ph-skull' : p.isHost ? 'ph-crown' : 'ph-user'}"></i>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <h4 class="font-bold text-white truncate">${p.name} ${p.id === currentUser.uid ? '<span class="text-xs text-amber-400">(Ви)</span>' : ''}</h4>
-                                        ${p.eliminated ? '<span class="text-[10px] font-mono-tech uppercase text-rose-400 font-bold">Вигнано з бункера</span>' : ''}
-                                    </div>
-                                </div>
-                                ${votingActive && !p.eliminated ? `
-                                    <button data-vote="${p.id}" class="btn-vote px-3 py-1.5 rounded-lg text-xs font-bold transition ${myVote === p.id ? 'bg-rose-500 text-white' : 'bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 border border-rose-500/40'}">
-                                        ${myVote === p.id ? 'Обрано' : 'Голос'} (${count})
-                                    </button>
-                                ` : count > 0 ? `<span class="text-xs font-mono-tech text-rose-400">${count} гол.</span>` : ''}
-                            </div>
-                            <div class="space-y-0.5">${traitsHtml}</div>
-                        </div>
-                    `;
-                }).join('');
-
-                allGrid.querySelectorAll('.btn-vote').forEach(btn => {
-                    btn.addEventListener('click', () => castVote(btn.dataset.vote));
-                });
-            }
-        }
-
-        // ==========================================
-        // 7. EVENT LISTENERS
-        // ==========================================
-        document.getElementById('btn-create-room').addEventListener('click', createRoom);
-        document.getElementById('btn-join-room').addEventListener('click', joinRoom);
-        document.getElementById('btn-leave-room').addEventListener('click', leaveRoom);
-        document.getElementById('btn-copy-code').addEventListener('click', () => copyText(currentRoomCode));
-        document.getElementById('btn-lobby-copy').addEventListener('click', () => copyText(currentRoomCode));
-
-        document.getElementById('btn-start-game').addEventListener('click', startOrRestartGame);
-        document.getElementById('btn-restart-game').addEventListener('click', startOrRestartGame);
-        document.getElementById('btn-toggle-voting').addEventListener('click', toggleVoting);
-        document.getElementById('btn-end-voting').addEventListener('click', endVotingAndEliminate);
-
-        // Tabs
-        const tabMy = document.getElementById('tab-my-cards');
-        const tabAll = document.getElementById('tab-all-players');
-        const panelMy = document.getElementById('panel-my-cards');
-        const panelAll = document.getElementById('panel-all-players');
-
-        tabMy.addEventListener('click', () => {
-            tabMy.className = 'px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm flex items-center gap-2 transition';
-            tabAll.className = 'px-4 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-700 font-semibold text-sm flex items-center gap-2 transition';
-            panelMy.classList.remove('hidden');
-            panelAll.classList.add('hidden');
-        });
-        tabAll.addEventListener('click', () => {
-            tabAll.className = 'px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm flex items-center gap-2 transition';
-            tabMy.className = 'px-4 py-2 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-700 font-semibold text-sm flex items-center gap-2 transition';
-            panelAll.classList.remove('hidden');
-            panelMy.classList.add('hidden');
-        });
-
-        // Database Modal
-        const modalDb = document.getElementById('modal-db');
-        const openDb = () => modalDb.classList.remove('hidden');
-        const closeDb = () => modalDb.classList.add('hidden');
-        document.getElementById('btn-open-db').addEventListener('click', openDb);
-        document.getElementById('btn-lobby-open-db').addEventListener('click', openDb);
-        document.getElementById('btn-close-db').addEventListener('click', closeDb);
-        document.getElementById('btn-add-custom-item').addEventListener('click', addCustomItem);
-        document.getElementById('db-new-value').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') addCustomItem();
-        });
-
-        // Enter key support on Home
-        document.getElementById('input-room-code').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') joinRoom();
-        });
-
-        // Boot
-        populateDbCategories();
-        initFirebase();
-    </script>
-</body>
-</html>
-```[cite: 6, 7]
-
-Якщо при вході буде помилка авторизації, у Firebase Console увімкніть **Authentication → Sign-in method → Anonymous**[cite: 7].
+                <div id="all-players-grid
