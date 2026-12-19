@@ -71,27 +71,29 @@
                     <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-100 flex items-center gap-2">
                         БУНКЕР <span class="text-xs font-mono-tech font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">ONLINE</span>
                     </h1>
-                    <p class="text-xs text-slate-400 font-mono-tech">ПРОТОКОЛ ВЫЖИВАНИЯ // V4.0 CHAOS EDITION</p>
+                    <p class="text-xs text-slate-400 font-mono-tech">ПРОТОКОЛ ВЫЖИВАНИЯ // V4.1 PERMANENT DB</p>
                 </div>
             </div>
 
-            <div id="header-room-controls" class="hidden flex items-center gap-2 flex-wrap">
-                <button id="btn-copy-code" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-amber-400 font-mono-tech text-sm font-bold transition active:scale-95">
-                    <i class="ph-bold ph-copy"></i>
-                    <span id="header-room-code">-----</span>
-                </button>
+            <div class="flex items-center gap-2 flex-wrap">
                 <button id="btn-open-rules" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-sm font-medium transition active:scale-95">
                     <i class="ph-bold ph-book-open"></i>
                     <span class="hidden sm:inline">Правила</span>
                 </button>
                 <button id="btn-open-db" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-sm font-medium transition active:scale-95">
                     <i class="ph-bold ph-database"></i>
-                    <span class="hidden sm:inline">База карт</span>
+                    <span>Общая база карт</span>
                 </button>
-                <button id="btn-leave-room" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-sm font-medium transition active:scale-95">
-                    <i class="ph-bold ph-sign-out"></i>
-                    <span class="hidden sm:inline">Выйти</span>
-                </button>
+                <div id="header-room-controls" class="hidden flex items-center gap-2 flex-wrap">
+                    <button id="btn-copy-code" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-amber-400 font-mono-tech text-sm font-bold transition active:scale-95">
+                        <i class="ph-bold ph-copy"></i>
+                        <span id="header-room-code">-----</span>
+                    </button>
+                    <button id="btn-leave-room" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-sm font-medium transition active:scale-95">
+                        <i class="ph-bold ph-sign-out"></i>
+                        <span class="hidden sm:inline">Выйти</span>
+                    </button>
+                </div>
             </div>
         </header>
 
@@ -172,7 +174,7 @@
                             <i class="ph-bold ph-play text-xl"></i> Начать игру
                         </button>
                         <button id="btn-lobby-open-db" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-sm flex items-center justify-center gap-2 transition">
-                            <i class="ph-bold ph-plus-square text-amber-400"></i> База карт комнаты
+                            <i class="ph-bold ph-plus-square text-amber-400"></i> Общая база карт
                         </button>
                     </div>
 
@@ -355,8 +357,8 @@
                     <p>Каждый игрок получает активную спецкарту (1 раз за игру), способную перевернуть партию: <strong>вскрыть любую чужую карту</strong>, <strong>отдать 2 голоса на голосовании</strong>, <strong>обменяться картой с живым или изгнанным игроком</strong>, <strong>заставить соседа открыть карту</strong>, <strong>перебросить свою плохую карту</strong> или <strong>получить иммунитет от изгнания</strong>.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <h4 class="font-bold text-sky-400 mb-1">4. Как победить</h4>
-                    <p>Побеждают 2–3 выживших, которые дожили до конца голосований и суммарно закрывают потребности выживания: <strong>медицина/здоровье</strong>, <strong>инженерия/ресурсы</strong>, <strong>еда</strong> и <strong>способность восстановить популяцию</strong>.</p>
+                    <h4 class="font-bold text-sky-400 mb-1">4. Постоянная общая база карт</h4>
+                    <p>Все карты, которые вы добавляете в разделе <strong>«Общая база карт»</strong>, сохраняются навсегда в облаке и браузере, работают во всех новых комнатах и не исчезают после перезагрузки, пока вы сами не нажмёте корзину.</p>
                 </div>
             </div>
         </div>
@@ -368,9 +370,9 @@
             <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800">
                 <div>
                     <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="ph-bold ph-database text-emerald-400"></i> База карт комнаты
+                        <i class="ph-bold ph-database text-emerald-400"></i> Общая постоянная база карт
                     </h3>
-                    <p class="text-xs text-slate-400">Добавляйте свои карты — они появятся при следующей раздаче.</p>
+                    <p class="text-xs text-slate-400">Карты сохраняются навсегда и участвуют во всех комнатах, пока вы их не удалите.</p>
                 </div>
                 <button id="btn-close-db" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition">
                     <i class="ph-bold ph-x text-xl"></i>
@@ -386,13 +388,13 @@
                         <input id="db-new-value" type="text" maxlength="100" placeholder="Например: Кот-оборотень или Зрение -15"
                             class="flex-1 px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500">
                         <button id="btn-add-custom-item" class="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
-                            Добавить
+                            Сохранить
                         </button>
                     </div>
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <h4 class="text-xs font-mono-tech uppercase text-slate-400">Свои карты комнаты</h4>
+                        <h4 class="text-xs font-mono-tech uppercase text-slate-400">Сохранённые карты (навсегда)</h4>
                         <span id="db-custom-count" class="text-xs font-mono-tech text-emerald-400">0</span>
                     </div>
                     <div id="db-custom-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
@@ -427,7 +429,6 @@
             'Вампир на диете', 'Инопланетянин с Нибиру', 'Голем из глины', 'Домовой'
         ];
 
-        // Интерактивные спецспособности с реальной механикой в интерфейсе
         const SPECIAL_ABILITIES = [
             {
                 id: 'peek_any',
@@ -596,6 +597,7 @@
         };
 
         let db = null, auth = null, currentUser = null, currentRoomCode = null, currentRoomData = null, unsubscribeRoom = null;
+        let globalCustomDb = {}, unsubscribeGlobalDb = null;
 
         const views = {
             home: document.getElementById('view-home'),
@@ -629,7 +631,6 @@
 
         function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
-        // Шанс быть не человеком: 33% (диапазон 30-35%)
         function rollRaceAndGender(customDb = {}) {
             const gender = pickRandom(GENDERS);
             const customRaces = customDb.race || [];
@@ -642,7 +643,7 @@
 
         function rollBody(gender, isNonHuman, customDb = {}) {
             const customBody = customDb.body || [];
-            if (customBody.length && Math.random() < 0.2) {
+            if (customBody.length && Math.random() < 0.25) {
                 return pickRandom(customBody);
             }
             const physObj = pickRandom(DEFAULT_DB.body);
@@ -656,7 +657,7 @@
         function buildCardsForPlayer(customDb = {}) {
             const profession = pickRandom([...DEFAULT_DB.profession, ...(customDb.profession || [])]);
             const specialObj = pickRandom(SPECIAL_ABILITIES);
-            const abilityText = (customDb.ability && customDb.ability.length && Math.random() < 0.15)
+            const abilityText = (customDb.ability && customDb.ability.length && Math.random() < 0.25)
                 ? pickRandom(customDb.ability)
                 : specialObj.title;
 
@@ -688,6 +689,54 @@
             return cards;
         }
 
+        function getRoomDocRef(code) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'bunker_rooms', code);
+        }
+
+        function getGlobalDbRef() {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'bunker_meta', 'global_custom_db');
+        }
+
+        function loadLocalDbFallback() {
+            try {
+                const raw = localStorage.getItem('bunker_permanent_custom_db');
+                if (raw) globalCustomDb = JSON.parse(raw) || {};
+            } catch (_) {}
+        }
+
+        function saveLocalDbFallback(data) {
+            try {
+                localStorage.setItem('bunker_permanent_custom_db', JSON.stringify(data || {}));
+            } catch (_) {}
+        }
+
+        function subscribeToGlobalDb() {
+            loadLocalDbFallback();
+            renderCustomDbList();
+            if (!db) return;
+            if (unsubscribeGlobalDb) unsubscribeGlobalDb();
+            unsubscribeGlobalDb = onSnapshot(getGlobalDbRef(), (snap) => {
+                if (snap.exists()) {
+                    globalCustomDb = snap.data().cards || {};
+                    saveLocalDbFallback(globalCustomDb);
+                } else if (Object.keys(globalCustomDb).length > 0) {
+                    setDoc(getGlobalDbRef(), { cards: globalCustomDb }, { merge: true }).catch(() => {});
+                }
+                renderCustomDbList();
+            });
+        }
+
+        function getMergedCustomDb() {
+            const roomDb = currentRoomData?.customDb || {};
+            const merged = {};
+            const allKeys = new Set([...Object.keys(globalCustomDb || {}), ...Object.keys(roomDb || {})]);
+            allKeys.forEach(k => {
+                const arr = [...(globalCustomDb[k] || []), ...(roomDb[k] || [])];
+                merged[k] = [...new Set(arr)];
+            });
+            return merged;
+        }
+
         async function initFirebase() {
             const statusEl = document.getElementById('connection-status');
             try {
@@ -700,16 +749,13 @@
                     await signInAnonymously(auth);
                 }
                 currentUser = auth.currentUser;
+                subscribeToGlobalDb();
                 statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Терминал подключён`;
             } catch (err) {
                 console.error(err);
                 statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Ошибка подключения`;
                 showToast('Ошибка подключения к серверу', 'error');
             }
-        }
-
-        function getRoomDocRef(code) {
-            return doc(db, 'artifacts', appId, 'public', 'data', 'bunker_rooms', code);
         }
 
         async function createRoom() {
@@ -759,7 +805,7 @@
                     name: nickname,
                     isHost: false,
                     eliminated: false,
-                    cards: data.status === 'playing' ? buildCardsForPlayer(data.customDb || {}) : {}
+                    cards: data.status === 'playing' ? buildCardsForPlayer(getMergedCustomDb()) : {}
                 };
             await updateDoc(ref, { [`players.${currentUser.uid}`]: playerPayload });
             subscribeToRoom(code);
@@ -789,7 +835,7 @@
 
         async function startOrRestartGame() {
             if (!currentRoomData || currentRoomData.hostId !== currentUser?.uid) return;
-            const customDb = currentRoomData.customDb || {};
+            const customDb = getMergedCustomDb();
             const playerIds = Object.keys(currentRoomData.players);
             const updatedPlayers = {};
             const roundReveals = {};
@@ -802,14 +848,13 @@
                 roundReveals[id] = 0;
             });
 
-            // Всегда от 2 до 3 мест в бункере
             const slotSetting = document.getElementById('lobby-slots-select')?.value || 'random';
             let slots = slotSetting === '2' ? 2 : slotSetting === '3' ? 3 : (Math.random() < 0.5 ? 2 : 3);
             if (playerIds.length > 1 && slots >= playerIds.length) {
                 slots = Math.max(2, playerIds.length - 1);
             }
 
-            const catPool = [...DEFAULT_DB.catastrophe, ...(customDb.catastrophe || []).map(t => ({ title: t, desc: 'Пользовательская катастрофа комнаты.' }))];
+            const catPool = [...DEFAULT_DB.catastrophe, ...(customDb.catastrophe || []).map(t => ({ title: t, desc: 'Пользовательская катастрофа.' }))];
             await updateDoc(getRoomDocRef(currentRoomCode), {
                 status: 'playing',
                 round: 1,
@@ -902,7 +947,7 @@
                 logMsg = `🔄 ${me.name} обменялся картой «${catLabel}» с игроком ${targetPlayer.name}!`;
             } else if (spec.id === 'reroll_self') {
                 if (!targetCat) return showToast('Выберите свою карту для переброса', 'error');
-                const freshCard = buildCardsForPlayer(currentRoomData.customDb || {})[targetCat];
+                const freshCard = buildCardsForPlayer(getMergedCustomDb())[targetCat];
                 const wasRevealed = !!me.cards[targetCat]?.revealed;
                 updates[`players.${currentUser.uid}.cards.${targetCat}`] = { ...freshCard, revealed: wasRevealed };
                 const catLabel = CATEGORIES.find(c => c.id === targetCat)?.label || targetCat;
@@ -974,7 +1019,7 @@
 
         async function hostRerollCard(targetId, catId) {
             if (!currentRoomData || currentRoomData.hostId !== currentUser?.uid) return;
-            const customDb = currentRoomData.customDb || {};
+            const customDb = getMergedCustomDb();
             const fresh = buildCardsForPlayer(customDb)[catId];
             await updateDoc(getRoomDocRef(currentRoomCode), {
                 [`players.${targetId}.cards.${catId}`]: { ...fresh, revealed: true }
@@ -1004,7 +1049,6 @@
                 tally[tid] = (tally[tid] || 0) + weight;
             });
 
-            // Сортируем кандидатов по голосам, учитывая иммунитет
             const sorted = Object.entries(tally).sort((a, b) => b[1] - a[1]);
             let elimId = null;
             let savedByShieldName = null;
@@ -1056,7 +1100,8 @@
 
         function renderCustomDbList() {
             const listEl = document.getElementById('db-custom-list');
-            const customDb = currentRoomData?.customDb || {};
+            if (!listEl) return;
+            const customDb = getMergedCustomDb();
             const items = [];
             Object.entries(customDb).forEach(([catId, arr]) => {
                 const catLabel = catId === 'catastrophe' ? 'Катастрофа' : (CATEGORIES.find(c => c.id === catId)?.label || catId);
@@ -1064,16 +1109,16 @@
             });
             document.getElementById('db-custom-count').textContent = items.length;
             if (!items.length) {
-                listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-500 font-mono-tech">Пока нет своих карт.</div>`;
+                listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-500 font-mono-tech">Пока нет своих карт. Добавьте первую выше!</div>`;
                 return;
             }
             listEl.innerHTML = items.map(item => `
                 <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 text-sm">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="text-[10px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">${item.catLabel}</span>
-                        <span class="text-slate-200 truncate">${item.val}</span>
+                        <span class="text-slate-200 truncate" title="${item.val}">${item.val}</span>
                     </div>
-                    <button data-cat="${item.catId}" data-idx="${item.idx}" class="btn-del-custom p-1.5 rounded hover:bg-rose-500/20 text-slate-500 hover:text-rose-400 transition">
+                    <button data-cat="${item.catId}" data-val="${encodeURIComponent(item.val)}" class="btn-del-custom p-1.5 rounded hover:bg-rose-500/20 text-slate-500 hover:text-rose-400 transition shrink-0" title="Удалить навсегда">
                         <i class="ph-bold ph-trash"></i>
                     </button>
                 </div>
@@ -1081,11 +1126,21 @@
             listEl.querySelectorAll('.btn-del-custom').forEach(btn => {
                 btn.addEventListener('click', async () => {
                     const catId = btn.dataset.cat;
-                    const idx = Number(btn.dataset.idx);
-                    const arr = [...(currentRoomData.customDb?.[catId] || [])];
-                    arr.splice(idx, 1);
-                    await updateDoc(getRoomDocRef(currentRoomCode), { [`customDb.${catId}`]: arr });
-                    showToast('Карта удалена', 'info');
+                    const valToRemove = decodeURIComponent(btn.dataset.val);
+                    const updatedGlobal = { ...globalCustomDb };
+                    updatedGlobal[catId] = (updatedGlobal[catId] || []).filter(v => v !== valToRemove);
+                    globalCustomDb = updatedGlobal;
+                    saveLocalDbFallback(globalCustomDb);
+                    renderCustomDbList();
+
+                    if (db) {
+                        await setDoc(getGlobalDbRef(), { cards: globalCustomDb }, { merge: true }).catch(() => {});
+                    }
+                    if (currentRoomCode && currentRoomData?.customDb?.[catId]) {
+                        const roomArr = currentRoomData.customDb[catId].filter(v => v !== valToRemove);
+                        await updateDoc(getRoomDocRef(currentRoomCode), { [`customDb.${catId}`]: roomArr }).catch(() => {});
+                    }
+                    showToast('Карта удалена из постоянной базы', 'info');
                 });
             });
         }
@@ -1095,10 +1150,25 @@
             const input = document.getElementById('db-new-value');
             const val = input.value.trim();
             if (!val) return;
-            const existing = currentRoomData?.customDb?.[catId] || [];
-            await updateDoc(getRoomDocRef(currentRoomCode), { [`customDb.${catId}`]: [...existing, val] });
+
+            const existing = globalCustomDb[catId] || [];
+            if (existing.includes(val)) {
+                input.value = '';
+                return showToast('Такая карта уже есть в базе!', 'info');
+            }
+
+            globalCustomDb = {
+                ...globalCustomDb,
+                [catId]: [...existing, val]
+            };
+            saveLocalDbFallback(globalCustomDb);
             input.value = '';
-            showToast('Добавлено в базу комнаты!', 'success');
+            renderCustomDbList();
+
+            if (db) {
+                await setDoc(getGlobalDbRef(), { cards: globalCustomDb }, { merge: true }).catch(() => {});
+            }
+            showToast('Карта сохранена навсегда!', 'success');
         }
 
         function switchView(name) {
@@ -1377,6 +1447,8 @@
         document.getElementById('input-room-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinRoom(); });
 
         populateDbCategories();
+        loadLocalDbFallback();
+        renderCustomDbList();
         initFirebase();
     </script>
 </body>
